@@ -65,3 +65,13 @@ GitHub Actions (`.github/workflows/build-release.yml`): push в `main` →
 IPA публикуется в GitHub Release. Последний успешный прогон на `main` —
 43199323508 (2026-11-12); iOS-код с релиза 0.4.8 не менялся, поэтому
 релизный `MuseDPI-0.4.8-unsigned.ipa` соответствует текущему iOS-коду.
+
+**Пин Tun2SocksKit = exact 5.16.0.** Релиз 5.20.0 (2026-11-14) сломан
+апстримом: checksum в его `Package.swift`
+(`a915e2e7…43f47`) не совпадает с фактическим SHA-256 ассета
+`HevSocks5Tunnel.xcframework.zip`
+(`cef44848…65030`, проверено скачиванием), из-за чего любая свежая
+сборка падает на `xcodebuild -list` ещё до компиляции. У 5.16.0
+checksum манифеста и ассета совпадают (`44d3ad45…233c`, проверено).
+Пин в `SwByeDPI.xcodeproj/project.pbxproj` и `Example/Package.swift`;
+снять, когда апстрим починит checksum 5.20.0+.
