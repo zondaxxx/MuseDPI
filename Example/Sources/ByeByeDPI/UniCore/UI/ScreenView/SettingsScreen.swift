@@ -202,6 +202,8 @@ struct AdvancedSettingsScreen: View {
 
     @State private var dnsOverAddr = ""
     @State private var resolvedDnsServers = ""
+    @State private var fakeSNI = ""
+    @State private var tunnelMode: PalkaTunnelMode = .full
     @State private var ipAddr = ""
     @State private var port = ""
     @State private var bufSize = ""
@@ -222,10 +224,12 @@ struct AdvancedSettingsScreen: View {
                         .palkaEntrance()
                     connectionSection
                         .palkaEntrance(delay: 0.05)
+                    tunnelSection
+                        .palkaEntrance(delay: 0.08)
                     toolsSection
-                        .palkaEntrance(delay: 0.10)
+                        .palkaEntrance(delay: 0.12)
                     proxySection
-                        .palkaEntrance(delay: 0.15)
+                        .palkaEntrance(delay: 0.16)
                 }
                 .padding(.horizontal, PalkaDesign.screenPadding)
                 .padding(.top, 12)
@@ -303,6 +307,30 @@ struct AdvancedSettingsScreen: View {
                 autocapitalizationType: .none
             )
 
+            SettingsEditableInfoView(
+                title: palkaLocalized("palkaFakeSNITitle"),
+                value: $fakeSNI,
+                leadingIcon: Image(R.image.icWorld),
+                valueTextSuffix: " - " + palkaLocalized("palkaFakeSNIDescription"),
+                validator: { PalkaFakeSNI.isValid($0) },
+                onNewValue: { newValue in
+                    let sanitized = PalkaFakeSNI.sanitized(newValue)
+                    guard properties.fakeSNI != sanitized else { return }
+                    fakeSNI = sanitized
+                    properties.fakeSNI = sanitized
+                    properties.save()
+                },
+                keyboardType: .URL,
+                autocapitalizationType: .none
+            )
+
+            SettingsStaticInfoView(
+                title: palkaLocalized("palkaFakeSNIPresetsTitle"),
+                text: PalkaFakeSNI.presets.joined(separator: ", "),
+                leadingIcon: Image(R.image.icList),
+                showsDisclosure: false
+            )
+
 #if canImport(UIKit) && !os(tvOS)
             SettingsButtonView(
                 title: R.string.localizable.settingsGeneralExportSettingsOption(),
@@ -311,6 +339,32 @@ struct AdvancedSettingsScreen: View {
                 onPressed: exportSettings
             )
 #endif
+        }
+    }
+
+    private var tunnelSection: some View {
+        PalkaSettingsSection(palkaLocalized("palkaTunnelModeSection")) {
+            Picker(palkaLocalized("palkaTunnelModeTitle"), selection: $tunnelMode) {
+                Text(palkaLocalized("palkaTunnelModeFullTitle")).tag(PalkaTunnelMode.full)
+                Text(palkaLocalized("palkaTunnelModeSmartTitle")).tag(PalkaTunnelMode.smart)
+            }
+            .pickerStyle(.segmented)
+            .onChange(of: tunnelMode) { newValue in
+                properties.tunnelMode = newValue
+            }
+
+            SettingsStaticInfoView(
+                title: palkaLocalized("palkaTunnelModeFullTitle"),
+                text: palkaLocalized("palkaTunnelModeFullDescription"),
+                leadingIcon: Image(R.image.icCheck),
+                showsDisclosure: false
+            )
+            SettingsStaticInfoView(
+                title: palkaLocalized("palkaTunnelModeSmartTitle"),
+                text: palkaLocalized("palkaTunnelModeSmartDescription"),
+                leadingIcon: Image(R.image.icCheck),
+                showsDisclosure: false
+            )
         }
     }
 
@@ -427,6 +481,8 @@ struct AdvancedSettingsScreen: View {
     private func loadValues() {
         dnsOverAddr = properties.dnsOverAddr
         resolvedDnsServers = properties.resolvedDnsServers.joined(separator: " ")
+        fakeSNI = properties.fakeSNI
+        tunnelMode = properties.tunnelMode
         ipAddr = properties.byeDPILaunchConfig.listenIP
         port = String(properties.byeDPILaunchConfig.listenPort)
         bufSize = String(properties.byeDPILaunchConfig.bufSize)

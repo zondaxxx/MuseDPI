@@ -124,6 +124,26 @@ class AppProperties: Codable, ObservableObject
         }
     }
 
+    /// Single source for the Fake SNI used by every tester/automation config.
+    var fakeSNI: String {
+        get { UserDefaultsAppProperties.fakeSNI }
+        set {
+            objectWillChange.send()
+            UserDefaultsAppProperties.fakeSNI = newValue
+            byeDPITestConfig = byeDPITestConfig.copyWith(
+                fakeSNI: UserDefaultsAppProperties.fakeSNI
+            )
+        }
+    }
+
+    var tunnelMode: PalkaTunnelMode {
+        get { PalkaTunnelMode(rawValue: UserDefaultsAppProperties.tunnelModeRaw) ?? .full }
+        set {
+            objectWillChange.send()
+            UserDefaultsAppProperties.tunnelModeRaw = newValue.rawValue
+        }
+    }
+
     var blockQUICEnabled: Bool {
         get { UserDefaultsAppProperties.blockQUICEnabled }
         set {
@@ -168,7 +188,7 @@ class AppProperties: Codable, ObservableObject
 #if DEBUG
     init() {
         byeDPILaunchConfig = SBDConfig(commandArgs: PalkaPreset.recommendedCommandArgs)
-        byeDPITestConfig = SBDTestConfig(domainRequestsCount: 2, parallelRequestsCount: 5, domainAnswerTimeoutInS: 3, delayBetweenRequestsInS: 1, fakeSNI: "google.com", domainListIDs: Set(), strategyListIDs: Set())
+        byeDPITestConfig = SBDTestConfig(domainRequestsCount: 2, parallelRequestsCount: 5, domainAnswerTimeoutInS: 3, delayBetweenRequestsInS: 1, fakeSNI: UserDefaultsAppProperties.fakeSNI, domainListIDs: Set(), strategyListIDs: Set())
         byeDPICmdEditorHistory = [
             SBDConfig(commandArgs: PalkaPreset.recommendedCommandArgs).cmdArgs.joined(separator: " "),
             SBDConfig(commandArgs: ["-n", "google.com", "-d1", "-s1+s", "-r1+s", "-e1", "-m1", "-o1+s", "-t2", "-a1"]).cmdArgs.joined(separator: " ")
@@ -222,11 +242,16 @@ class AppProperties: Codable, ObservableObject
         if let loadedProperties: AppProperties = PlistUtil.parsePropertyList(filename: AppProperties._plistFilename)
         {
             syncUserDefaults(properties: loadedProperties)
+            // The App Group Fake SNI setting is authoritative; older saved
+            // plists carry the previously hard-coded tester value.
+            loadedProperties.byeDPITestConfig = loadedProperties.byeDPITestConfig.copyWith(
+                fakeSNI: UserDefaultsAppProperties.fakeSNI
+            )
             loadedProperties.migrateObsoletePalkaStrategyIfNeeded()
             return loadedProperties
         }
         let cpuCores = UInt8(ProcessInfo.processInfo.processorCount)
-        let properties = AppProperties(byeDPILaunchConfig: SBDConfig(commandArgs: PalkaPreset.recommendedCommandArgs), byeDPITestConfig: SBDTestConfig(domainRequestsCount: 2, parallelRequestsCount: cpuCores * 2, domainAnswerTimeoutInS: 5, delayBetweenRequestsInS: 1, fakeSNI: "google.com", domainListIDs: Set<String>([
+        let properties = AppProperties(byeDPILaunchConfig: SBDConfig(commandArgs: PalkaPreset.recommendedCommandArgs), byeDPITestConfig: SBDTestConfig(domainRequestsCount: 2, parallelRequestsCount: cpuCores * 2, domainAnswerTimeoutInS: 5, delayBetweenRequestsInS: 1, fakeSNI: UserDefaultsAppProperties.fakeSNI, domainListIDs: Set<String>([
             DiscordTestDomains.domainsList.id,
             YouTubeTestDomains.domainsList.id,
             GoogleVideoTestDomains.domainsList.id

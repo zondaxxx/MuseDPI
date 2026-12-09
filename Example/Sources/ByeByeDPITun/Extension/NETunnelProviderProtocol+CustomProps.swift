@@ -118,6 +118,33 @@ extension NETunnelProviderProtocol {
             updateConfigUInt16Value(for: UserDefaultsAppKeys.selectedTunMtuKey.rawValue, value: newValue)
         }
     }
+
+    var fakeSNI: String? {
+        get {
+            return providerConfiguration?[UserDefaultsAppKeys.fakeSNI.rawValue] as? String
+        }
+        set {
+            updateConfigStringValue(for: UserDefaultsAppKeys.fakeSNI.rawValue, value: newValue)
+        }
+    }
+
+    var tunnelMode: String? {
+        get {
+            return providerConfiguration?[UserDefaultsAppKeys.tunnelMode.rawValue] as? String
+        }
+        set {
+            updateConfigStringValue(for: UserDefaultsAppKeys.tunnelMode.rawValue, value: newValue)
+        }
+    }
+
+    var smartTargetHosts: String? {
+        get {
+            return providerConfiguration?[UserDefaultsAppKeys.smartTargetHostsKey.rawValue] as? String
+        }
+        set {
+            updateConfigStringValue(for: UserDefaultsAppKeys.smartTargetHostsKey.rawValue, value: newValue)
+        }
+    }
     
     fileprivate func updateConfigStringValue(for key: String, value: String?) {
         guard let safeValue = value, !safeValue.isEmpty else {

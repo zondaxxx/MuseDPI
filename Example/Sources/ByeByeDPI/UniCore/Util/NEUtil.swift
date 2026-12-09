@@ -20,6 +20,12 @@ final class NEUtil {
             UserDefaultsAppKeys.selectedDnsOverAddrKey.rawValue: UserDefaultsAppProperties.dnsOverAddr as NSObject,
             UserDefaultsAppKeys.resolvedDnsServersKey.rawValue: UserDefaultsAppProperties.resolvedDnsServers as NSObject,
             UserDefaultsAppKeys.selectedTunMtuKey.rawValue: UserDefaultsAppProperties.tunMtu as NSObject,
+            UserDefaultsAppKeys.fakeSNI.rawValue: UserDefaultsAppProperties.fakeSNI as NSObject,
+            UserDefaultsAppKeys.tunnelMode.rawValue: UserDefaultsAppProperties.tunnelModeRaw as NSObject,
+            UserDefaultsAppKeys.smartTargetHostsKey.rawValue: PalkaService.targetsArgument(
+                for: UserDefaultsAppProperties.selectedServiceIDs,
+                customDomains: UserDefaultsAppProperties.customServiceDomains
+            ) as NSObject,
         ]
         if let safeTtl = UserDefaultsAppProperties.byeDPITTL {
             res[UserDefaultsAppKeys.selectedByeDPITTL.rawValue] = safeTtl as NSObject

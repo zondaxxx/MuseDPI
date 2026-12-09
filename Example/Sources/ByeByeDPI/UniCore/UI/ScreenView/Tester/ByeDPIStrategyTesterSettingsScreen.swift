@@ -20,6 +20,7 @@ struct ByeDPIStrategyTesterSettingsScreen: View {
     @State fileprivate var domainRequestsCount: UInt8
     @State fileprivate var threadsCount: UInt8
     @State fileprivate var domainAnswerTimeoutInS: UInt8
+    @State fileprivate var fakeSNIValue: String
     @State fileprivate var testDomainIDs: [String]
     @State fileprivate var testStrategyIDs: [String]
     
@@ -28,7 +29,7 @@ struct ByeDPIStrategyTesterSettingsScreen: View {
     
     fileprivate var config: SBDTestConfig {
         get {
-            return SBDTestConfig(domainRequestsCount: domainRequestsCount, parallelRequestsCount: threadsCount, domainAnswerTimeoutInS: domainAnswerTimeoutInS, delayBetweenRequestsInS: delayBetweenReqeustsInS, fakeSNI: "google.com", domainListIDs: Set(testDomainIDs), strategyListIDs: Set(testStrategyIDs))
+            return SBDTestConfig(domainRequestsCount: domainRequestsCount, parallelRequestsCount: threadsCount, domainAnswerTimeoutInS: domainAnswerTimeoutInS, delayBetweenRequestsInS: delayBetweenReqeustsInS, fakeSNI: fakeSNIValue, domainListIDs: Set(testDomainIDs), strategyListIDs: Set(testStrategyIDs))
         }
     }
     
@@ -38,6 +39,7 @@ struct ByeDPIStrategyTesterSettingsScreen: View {
         _domainRequestsCount = State(initialValue: testConfig.domainRequestsCount)
         _threadsCount = State(initialValue: testConfig.parallelRequestsCount)
         _domainAnswerTimeoutInS = State(initialValue: testConfig.domainAnswerTimeoutInS)
+        _fakeSNIValue = State(initialValue: testConfig.fakeSNI)
         _testDomainIDs = State(initialValue: [String].init(testConfig.domainListIDs))
         _testStrategyIDs = State(initialValue: [String].init(testConfig.strategyListIDs))
         self.testSingleStrategyMode = testSingleStrategyMode
@@ -119,6 +121,19 @@ struct ByeDPIStrategyTesterSettingsScreen: View {
                         domainAnswerTimeoutInS = parsedNum
                         onUpdate(config)
                     }, keyboardType: .numberPad)
+                    SettingsEditableInfoView(title: palkaLocalized("palkaFakeSNITitle"), value: Binding(get: {
+                        return fakeSNIValue
+                    }, set: { _ in }), leadingIcon: Image(R.image.icWorld), valueTextSuffix: " - " + palkaLocalized("palkaFakeSNIDescription"), validator: { input in
+                        return PalkaFakeSNI.isValid(input)
+                    }, onNewValue: { input in
+                        let sanitized = PalkaFakeSNI.sanitized(input)
+                        guard fakeSNIValue != sanitized else {
+                            return
+                        }
+                        fakeSNIValue = sanitized
+                        UserDefaultsAppProperties.fakeSNI = sanitized
+                        onUpdate(config)
+                    }, keyboardType: .URL, autocapitalizationType: .none)
                 }
                 .padding(EdgeInsets(top: .zero, leading: .zero, bottom: 8.0, trailing: .zero))
                 VStack(alignment: .leading) {

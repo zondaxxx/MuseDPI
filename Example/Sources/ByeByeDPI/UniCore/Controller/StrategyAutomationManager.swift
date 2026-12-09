@@ -405,7 +405,7 @@ final class StrategyAutomationManager: ObservableObject {
             parallelRequestsCount: UInt8(min(max(domains.count, 1), 4)),
             domainAnswerTimeoutInS: 4,
             delayBetweenRequestsInS: 0,
-            fakeSNI: "google.com",
+            fakeSNI: properties.fakeSNI,
             domainListIDs: Set<String>(),
             strategyListIDs: Set<String>(),
             listenPort: Self.screeningListenPort

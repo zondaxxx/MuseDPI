@@ -13,6 +13,9 @@ enum UserDefaultsAppKeys: String {
     case resolvedDnsServersKey = "resolvedDnsServers"
     case selectedDnsOverAddrKey = "dnsOverAddr"
     case selectedTunMtuKey = "tunMtu"
+    case fakeSNI = "fakeSNI"
+    case tunnelMode = "tunnelMode"
+    case smartTargetHostsKey = "smartTargetHosts"
     case tunnelRuntimeLogs = "palkaTunnelRuntimeLogs"
     
 }

@@ -291,3 +291,12 @@
 "generalDeleteSheetTitle" = "Вы уверены? Данное действие нельзя отменить";
 "generalApply" = "Применить";
 "generalCopy" = "Скопировать";
+"palkaFakeSNITitle" = "Fake SNI";
+"palkaFakeSNIDescription" = "домен для фейковых пакетов в стратегиях с {sni}";
+"palkaFakeSNIPresetsTitle" = "Примеры пресетов";
+"palkaTunnelModeSection" = "Режим туннелирования";
+"palkaTunnelModeTitle" = "Режим";
+"palkaTunnelModeFullTitle" = "Полный";
+"palkaTunnelModeFullDescription" = "Активная стратегия применяется ко всем соединениям. Применяется при следующем подключении.";
+"palkaTunnelModeSmartTitle" = "Умный";
+"palkaTunnelModeSmartDescription" = "ByeDPI обрабатывает только выбранные домены сервисов, остальной трафик проходит без изменений. Применяется при следующем подключении.";

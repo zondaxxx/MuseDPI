@@ -221,6 +221,34 @@ final class UserDefaultsAppProperties {
         set { _appGroupUserDefaults.set(newValue, forKey: UserDefaultsAppKeys.smartRecoveryEnabled.rawValue) }
     }
 
+    /// User-chosen Fake SNI hostname, substituted for `{sni}` in strategies.
+    static var fakeSNI: String {
+        get {
+            PalkaFakeSNI.sanitized(
+                _appGroupUserDefaults.string(forKey: UserDefaultsAppKeys.fakeSNI.rawValue)
+                    ?? PalkaFakeSNI.defaultValue
+            )
+        }
+        set {
+            _appGroupUserDefaults.set(
+                PalkaFakeSNI.sanitized(newValue),
+                forKey: UserDefaultsAppKeys.fakeSNI.rawValue
+            )
+        }
+    }
+
+    static var tunnelModeRaw: String {
+        get {
+            let raw = _appGroupUserDefaults.string(forKey: UserDefaultsAppKeys.tunnelMode.rawValue)
+                ?? PalkaTunnelMode.full.rawValue
+            return PalkaTunnelMode(rawValue: raw)?.rawValue ?? PalkaTunnelMode.full.rawValue
+        }
+        set {
+            let valid = PalkaTunnelMode(rawValue: newValue)?.rawValue ?? PalkaTunnelMode.full.rawValue
+            _appGroupUserDefaults.set(valid, forKey: UserDefaultsAppKeys.tunnelMode.rawValue)
+        }
+    }
+
     /// Drop QUIC (UDP/443) inside the tunnel so HTTP/3 clients such as the
     /// YouTube app fall back to TCP, where the TLS desync groups apply. On by default.
     static var blockQUICEnabled: Bool {

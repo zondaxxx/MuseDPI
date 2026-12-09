@@ -43,11 +43,77 @@ enum PalkaPreset {
         template: [String],
         serviceIDs: [String],
         customDomains: [String] = [],
-        blockQUIC: Bool = UserDefaultsAppProperties.blockQUICEnabled
+        blockQUIC: Bool = UserDefaultsAppProperties.blockQUICEnabled,
+        fakeSNI: String = UserDefaultsAppProperties.fakeSNI
     ) -> [String] {
         let targets = PalkaService.targetsArgument(for: serviceIDs, customDomains: customDomains)
-        let resolved = template.map { $0 == catalogTargetsPlaceholder ? targets : $0 }
+        let resolved = template.map { argument -> String in
+            if argument == catalogTargetsPlaceholder {
+                return targets
+            }
+            return argument.replacingOccurrences(of: "{sni}", with: fakeSNI)
+        }
         guard blockQUIC, !resolved.isEmpty, !resolved.contains("--udp-drop") else { return resolved }
         return quicDropGroupArgs + resolved
+    }
+}
+
+/// User-configurable Fake SNI hostname. It is substituted for the `{sni}`
+/// placeholder in strategies (fake packets only); the real TLS handshake and
+/// certificate validation are never altered.
+enum PalkaFakeSNI {
+    static let defaultValue = "google.com"
+    static let presets = ["google.com", "www.google.com", "fonts.googleapis.com", "dl.google.com"]
+
+    static func sanitized(_ raw: String) -> String {
+        normalize(raw) ?? defaultValue
+    }
+
+    static func isValid(_ raw: String) -> Bool {
+        normalize(raw) != nil
+    }
+
+    /// ASCII hostname only. Internationalized names must be entered in their
+    /// punycode (`xn--…`) form, which is also what ByeDPI writes into fake
+    /// packets — raw non-ASCII bytes would produce an invalid SNI.
+    static func normalize(_ raw: String) -> String? {
+        var value = raw.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        if let schemeRange = value.range(of: "://") {
+            value = String(value[schemeRange.upperBound...])
+        }
+        value = String(value.split(separator: "/").first ?? "")
+        if let colonRange = value.range(of: ":") {
+            value = String(value[..<colonRange.lowerBound])
+        }
+        while value.hasSuffix(".") { value.removeLast() }
+        while value.hasPrefix(".") { value.removeFirst() }
+        let labels = value.split(separator: ".", omittingEmptySubsequences: false)
+        guard labels.count >= 2, value.count >= 4, value.count <= 253 else { return nil }
+        let allowed = CharacterSet(charactersIn: "abcdefghijklmnopqrstuvwxyz0123456789-")
+        for label in labels {
+            guard label.count >= 1, label.count <= 63,
+                  !label.hasPrefix("-"), !label.hasSuffix("-"),
+                  label.unicodeScalars.allSatisfy({ allowed.contains($0) }) else {
+                return nil
+            }
+        }
+        guard let tld = labels.last, tld.count >= 2,
+              tld.unicodeScalars.allSatisfy({ CharacterSet.letters.contains($0) }) else {
+            return nil
+        }
+        return value
+    }
+}
+
+/// How the packet tunnel applies DPI evasion. Both modes capture all traffic
+/// into the tunnel; they differ in which connections ByeDPI processes:
+/// `full` applies the active strategy to every connection, `smart` restricts
+/// a strategy without host groups to the user-selected service domains.
+enum PalkaTunnelMode: String, CaseIterable {
+    case full
+    case smart
+
+    static var current: PalkaTunnelMode {
+        PalkaTunnelMode(rawValue: UserDefaultsAppProperties.tunnelModeRaw) ?? .full
     }
 }

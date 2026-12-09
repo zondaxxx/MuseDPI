@@ -61,13 +61,17 @@ struct OnlineStrategy: Codable, Identifiable, Equatable {
         return url
     }
 
-    func resolvedCommandArgs(serviceIDs: [String], customDomains: [String] = []) -> [String]? {
+    func resolvedCommandArgs(serviceIDs: [String], customDomains: [String] = [], fakeSNI: String = UserDefaultsAppProperties.fakeSNI) -> [String]? {
         guard !commandArgs.isEmpty, commandArgs.count <= 160 else { return nil }
 
         var resolved: [String] = []
         for argument in commandArgs {
             if argument == PalkaPreset.catalogTargetsPlaceholder {
                 resolved.append(PalkaService.targetsArgument(for: serviceIDs, customDomains: customDomains))
+                continue
+            }
+            if argument == "{sni}" {
+                resolved.append(fakeSNI)
                 continue
             }
 

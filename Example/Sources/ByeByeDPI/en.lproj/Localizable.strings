@@ -290,3 +290,12 @@
 "generalDeleteSheetTitle" = "Are You sure? This action can't be undone";
 "generalApply" = "Apply";
 "generalCopy" = "Copy";
+"palkaFakeSNITitle" = "Fake SNI";
+"palkaFakeSNIDescription" = "hostname for fake packets in strategies with {sni}";
+"palkaFakeSNIPresetsTitle" = "Preset examples";
+"palkaTunnelModeSection" = "Tunnel mode";
+"palkaTunnelModeTitle" = "Mode";
+"palkaTunnelModeFullTitle" = "Full";
+"palkaTunnelModeFullDescription" = "The active strategy applies to every connection. Applies on the next connection.";
+"palkaTunnelModeSmartTitle" = "Smart";
+"palkaTunnelModeSmartDescription" = "Only the selected service domains are processed by ByeDPI; everything else passes through untouched. Applies on the next connection.";

@@ -1,5 +1,22 @@
 # CHANGELOG
 
+## MuseDPI iOS 0.5.0
+
+- Custom Fake SNI: the tester/automation default is no longer hard-coded to
+  `google.com`. A validated hostname setting (expert settings and strategy
+  tester settings, with presets) is stored in the App Group and substituted
+  for `{sni}` in catalog strategies, presets, automation and directly
+  edited command lines. IDN names are entered in punycode form.
+- Tunnel modes: Full (strategy applies to every connection) and Smart
+  (strategies without host groups are restricted to the selected service
+  domains, everything else passes through untouched). The mode is passed
+  to the packet tunnel at start and applied on the next connection.
+- Build: Tun2SocksKit pinned to exact 5.16.0 in the Xcode project and the
+  Example package manifest, because the 5.20.0 release asset checksum does
+  not match its package manifest.
+- Version bump 0.4.8 → 0.5.0 (build 24) for the app, packet tunnel and
+  widget targets.
+
 ## MuseDPI rebrand — 03.10.2026
 
 - Compact connection cards bring service responses closer to the first screen on both platforms.

@@ -20,7 +20,7 @@ class StrategyDebugManager: ObservableObject {
 #if DEBUG
     init(config: SBDTestConfig?, lastCheckResult: SBDStrategyTestResult?) {
         _controller = SBDTestController()
-        self.debugConfig = config ?? SBDTestConfig(domainRequestsCount: 2, parallelRequestsCount: 10, domainAnswerTimeoutInS: 5, delayBetweenRequestsInS: 1, fakeSNI: "google.com", domainListIDs: Set(), strategyListIDs: Set())
+        self.debugConfig = config ?? SBDTestConfig(domainRequestsCount: 2, parallelRequestsCount: 10, domainAnswerTimeoutInS: 5, delayBetweenRequestsInS: 1, fakeSNI: UserDefaultsAppProperties.fakeSNI, domainListIDs: Set(), strategyListIDs: Set())
         self.lastCheckResult = lastCheckResult
         _lastCheckResultSuccessRequests = lastCheckResult?.successDomainRequestsCount ?? 0
         self.testingInProgress = false
@@ -29,7 +29,7 @@ class StrategyDebugManager: ObservableObject {
 
     init(baseTestConfig: SBDTestConfig? = nil) {
         _controller = SBDTestController()
-        self.debugConfig = baseTestConfig ?? SBDTestConfig(domainRequestsCount: 2, parallelRequestsCount: 10, domainAnswerTimeoutInS: 5, delayBetweenRequestsInS: 1, fakeSNI: "google.com", domainListIDs: Set(), strategyListIDs: Set())
+        self.debugConfig = baseTestConfig ?? SBDTestConfig(domainRequestsCount: 2, parallelRequestsCount: 10, domainAnswerTimeoutInS: 5, delayBetweenRequestsInS: 1, fakeSNI: UserDefaultsAppProperties.fakeSNI, domainListIDs: Set(), strategyListIDs: Set())
         self.lastCheckResult = nil
         _lastCheckResultSuccessRequests = 0
         self.testingInProgress = false

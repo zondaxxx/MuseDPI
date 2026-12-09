@@ -156,11 +156,34 @@ class PacketTunnelProvider: NEPacketTunnelProvider {
             args.append(contentsOf: ["-x", String(safeLogLevel)])
         }
         
+        var usedStrategyArgs = false
         if let safeArgs = options?[UserDefaultsAppKeys.selectedByeDPICmdArgsKey.rawValue] as? [String] ?? cachedConfig?.byeDPICmdArgs, !safeArgs.isEmpty {
             args = safeArgs
+            usedStrategyArgs = true
             Self.replaceOption(in: &args, names: ["-i", "--ip"], value: socksListenIp)
             Self.replaceOption(in: &args, names: ["-p", "--port"], value: String(port))
         }
+
+        let tunnelModeRaw = options?[UserDefaultsAppKeys.tunnelMode.rawValue] as? String ?? cachedConfig?.tunnelMode ?? "full"
+        let tunnelMode = tunnelModeRaw == "smart" ? "smart" : "full"
+        let fakeSNIValue = options?[UserDefaultsAppKeys.fakeSNI.rawValue] as? String ?? cachedConfig?.fakeSNI ?? "google.com"
+        let safeFakeSNI = Self.sanitizedFakeSNI(fakeSNIValue)
+        args = args.map { $0.replacingOccurrences(of: "{sni}", with: safeFakeSNI) }
+
+        if tunnelMode == "smart", usedStrategyArgs {
+            let smartHosts = options?[UserDefaultsAppKeys.smartTargetHostsKey.rawValue] as? String ?? cachedConfig?.smartTargetHosts ?? ""
+            let hasHostGroup = args.contains { $0 == "-k" || $0.hasPrefix("-Kt") || $0.hasPrefix("-Kh") }
+            if !smartHosts.isEmpty, !hasHostGroup {
+                // Restrict the whole strategy to the selected service domains:
+                // unmatched traffic falls through to ByeDPI's default pass-through.
+                var insertionIndex = 0
+                if args.count >= 4, args[0] == "-Ku", args[3] == "-An" {
+                    insertionIndex = 4
+                }
+                args.insert(contentsOf: ["-Kt,h", smartHosts], at: insertionIndex)
+            }
+        }
+        appendRuntimeLog("Tunnel mode: \(tunnelMode), Fake SNI: \(safeFakeSNI)")
 
         appendRuntimeLog("SOCKS endpoint: \(socksListenIp):\(port)")
         appendRuntimeLog("ByeDPI args: \(Self.logSafeArgs(args))")
@@ -374,6 +397,27 @@ misc:
                 CFNotificationCenterPostNotification(safeCenter, .byeDPIVpnStarted, nil, nil, true)
             }
         }
+    }
+
+    /// Same acceptance rules as the app-side PalkaFakeSNI, reduced to a plain
+    /// hostname check: the extension only receives an already-sanitized value
+    /// via start options, this guards against stale cached configurations.
+    private static func sanitizedFakeSNI(_ raw: String) -> String {
+        var value = raw.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        if let schemeRange = value.range(of: "://") {
+            value = String(value[schemeRange.upperBound...])
+        }
+        value = String(value.split(separator: "/").first ?? "")
+        if let colonRange = value.range(of: ":") {
+            value = String(value[..<colonRange.lowerBound])
+        }
+        while value.hasSuffix(".") { value.removeLast() }
+        let allowed = CharacterSet(charactersIn: "abcdefghijklmnopqrstuvwxyz0123456789-.")
+        guard value.count >= 4, value.count <= 253, value.contains("."),
+              value.unicodeScalars.allSatisfy({ allowed.contains($0) }) else {
+            return "google.com"
+        }
+        return value
     }
 
     private static func replaceOption(
