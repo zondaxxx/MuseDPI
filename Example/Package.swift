@@ -15,7 +15,7 @@ let package = Package(
         .library(name: "ByeByeDPITun", targets: ["ByeByeDPITun"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/EbrahimTahernejad/Tun2SocksKit", from: "5.14.4"),
+        .package(url: "https://github.com/EbrahimTahernejad/Tun2SocksKit", exact: "5.16.0"), // pinned: 5.20.0 manifest checksum does not match its release asset (see docs/MUSEDPI-NEXT-AUDIT.md)
         .package(url: "https://github.com/mac-cain13/R.swift.git", from: "7.8.0"),
         .package(url: "https://github.com/sochalewski/TextFieldAlert", from: "1.4.0"),
         .package(name: "SwByeDPI", path: "../"),//Local SwByeDPI dependency
