@@ -19,6 +19,7 @@ import ByeDPIKitLib
 
 class PacketTunnelProvider: NEPacketTunnelProvider {
     private var tunnelStartedAt: Date?
+    private var deadCoreChecks = 0
     private var activeSocksAddress = ""
     private var activeSocksPort: UInt16 = 0
     private let runtimeLogLock = NSLock()
@@ -176,9 +177,29 @@ class PacketTunnelProvider: NEPacketTunnelProvider {
             if !smartHosts.isEmpty, !hasHostGroup {
                 // Restrict the whole strategy to the selected service domains:
                 // unmatched traffic falls through to ByeDPI's default pass-through.
+                // Insert at the start of the strategy groups — after the global
+                // listener options (-i/-p/-b/-c/-g/-x pairs, -N/-U flags) that
+                // SBDConfig.args puts first, and after a leading QUIC-drop
+                // group, which must stay first to win over later UDP groups.
+                // Inserting at index 0 put the group before the globals and
+                // merged them into the group parse.
                 var insertionIndex = 0
-                if args.count >= 4, args[0] == "-Ku", args[3] == "-An" {
-                    insertionIndex = 4
+                let globalPairOptions: Set<String> = ["-i", "-p", "-b", "-c", "-g", "-x"]
+                let globalFlagOptions: Set<String> = ["-N", "-U"]
+                while insertionIndex < args.count {
+                    let token = args[insertionIndex]
+                    if globalPairOptions.contains(token), insertionIndex + 1 < args.count {
+                        insertionIndex += 2
+                    } else if globalFlagOptions.contains(token) {
+                        insertionIndex += 1
+                    } else {
+                        break
+                    }
+                }
+                if args.count >= insertionIndex + 4,
+                   args[insertionIndex] == "-Ku",
+                   args[insertionIndex + 3] == "-An" {
+                    insertionIndex += 4
                 }
                 args.insert(contentsOf: ["-Kt,h", smartHosts], at: insertionIndex)
             }
@@ -224,6 +245,7 @@ misc:
         let dnsSettings = NEDNSSettings(servers: ["8.8.8.8", "8.8.4.4", "1.1.1.1"])
         dnsSettings.matchDomains = [""]
         tunnelSettings.dnsSettings = dnsSettings
+        var dnsLogDescription = "plain [8.8.8.8, 8.8.4.4, 1.1.1.1]"
         if let safeDnsAddr = options?[UserDefaultsAppKeys.selectedDnsOverAddrKey.rawValue] as? String ?? cachedConfig?.dnsOverAddr, !safeDnsAddr.isEmpty {
             if (safeDnsAddr.hasPrefix("http") || safeDnsAddr.split(separator: ".").count != 4) {
                 //DoH or DoT
@@ -235,6 +257,7 @@ misc:
                             dohSettings.serverURL = safeUrl
                             dohSettings.matchDomains = [""]
                             tunnelSettings.dnsSettings = dohSettings
+                            dnsLogDescription = "DoH \(safeDnsAddr) via \(safeResolvedServers)"
                         }
                     } else {
                         //DoT
@@ -242,6 +265,7 @@ misc:
                         dotSettings.serverName = safeDnsAddr
                         dotSettings.matchDomains = [""]
                         tunnelSettings.dnsSettings = dotSettings
+                        dnsLogDescription = "DoT \(safeDnsAddr) via \(safeResolvedServers)"
                     }
                 }
             } else {
@@ -249,8 +273,10 @@ misc:
                 let dnsSettings = NEDNSSettings(servers: [safeDnsAddr])
                 dnsSettings.matchDomains = [""]
                 tunnelSettings.dnsSettings = dnsSettings
+                dnsLogDescription = "plain \(safeDnsAddr)"
             }
         }
+        appendRuntimeLog("DNS: \(dnsLogDescription)")
         let ipv4Settings = NEIPv4Settings(addresses: [tunIpAddr], subnetMasks: ["255.255.255.0"])
         ipv4Settings.includedRoutes = [
             NEIPv4Route.default()
@@ -331,6 +357,8 @@ misc:
                     self.activeSocksAddress = launchSocksAddress
                     self.activeSocksPort = launchSocksPort
                     self.tunnelStartedAt = Date()
+                    self.deadCoreChecks = 0
+                    self.scheduleCoreWatchdog()
                     UserDefaultsAppProperties.byeDPIVPNRunning = true
                     if let safeCenter = CFNotificationCenterGetDarwinNotifyCenter() {
                         CFNotificationCenterPostNotification(safeCenter, .byeDPIVpnStarted, nil, nil, true)
@@ -396,6 +424,41 @@ misc:
             if let safeCenter = CFNotificationCenterGetDarwinNotifyCenter() {
                 CFNotificationCenterPostNotification(safeCenter, .byeDPIVpnStarted, nil, nil, true)
             }
+        }
+    }
+
+    /// Watches the ByeDPI core after the tunnel is reported connected. If the
+    /// core dies (crash, rejected strategy on first real connection), tun2socks
+    /// would keep routing all device traffic into a dead SOCKS listener forever
+    /// — the VPN icon stays on while nothing loads. Two consecutive dead checks
+    /// (~10 s) tear the tunnel down with an error so the system removes the
+    /// routes and connectivity outside the tunnel comes back instead of a
+    /// silent blackhole. The loop ends when stopTunnel clears tunnelStartedAt.
+    private func scheduleCoreWatchdog() {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 5) { [weak self] in
+            guard let self = self, self.tunnelStartedAt != nil else { return }
+            if ByeDPI.proxyStarted {
+                self.deadCoreChecks = 0
+                self.scheduleCoreWatchdog()
+                return
+            }
+            self.deadCoreChecks += 1
+            if self.deadCoreChecks >= 2 {
+                self.appendRuntimeLog("ByeDPI core is dead after tunnel start; tearing tunnel down instead of blackholing all traffic", level: "error")
+                _ = ByeDPI.forceStop()
+                Socks5Tunnel.stop()
+                self.tunnelStartedAt = nil
+                UserDefaultsAppProperties.byeDPIVPNRunning = false
+                self.cancelTunnelWithError(
+                    NSError(
+                        domain: "MuseDPI.Tunnel",
+                        code: 3001,
+                        userInfo: [NSLocalizedDescriptionKey: "ByeDPI core stopped unexpectedly"]
+                    )
+                )
+                return
+            }
+            self.scheduleCoreWatchdog()
         }
     }
 
@@ -538,7 +601,82 @@ misc:
                 userInfo: [NSLocalizedDescriptionKey: "ByeDPI SOCKS handshake failed"]
             )
         }
-        return nil
+        // A successful greeting only proves the listener accepts connections.
+        // Probe an actual CONNECT upstream before the tunnel is declared
+        // ready: reporting connected with a dead upstream blackholes all
+        // device traffic into tun2socks, which is exactly the failure where
+        // the VPN icon is on but nothing loads.
+        let probeTargets: [[UInt8]] = [[1, 1, 1, 1], [8, 8, 8, 8]]
+        for target in probeTargets {
+            if socksConnectProbe(address: address, port: port, targetIPv4: target) {
+                return nil
+            }
+        }
+        return NSError(
+            domain: "MuseDPI.Tunnel",
+            code: 2005,
+            userInfo: [NSLocalizedDescriptionKey: "SOCKS5 CONNECT probe failed via 1.1.1.1 and 8.8.8.8; upstream unreachable through ByeDPI"]
+        )
+    }
+
+    /// Opens a fresh SOCKS connection and issues CONNECT to the given IPv4
+    /// target. True only when the proxy replies with success — the listener
+    /// is up *and* upstream connectivity works through it.
+    private func socksConnectProbe(address: String, port: UInt16, targetIPv4: [UInt8]) -> Bool {
+        let socketFD = Darwin.socket(AF_INET, SOCK_STREAM, 0)
+        guard socketFD >= 0 else { return false }
+        defer { Darwin.close(socketFD) }
+
+        var timeout = timeval(tv_sec: 2, tv_usec: 0)
+        _ = withUnsafePointer(to: &timeout) {
+            Darwin.setsockopt(socketFD, SOL_SOCKET, SO_RCVTIMEO, $0, socklen_t(MemoryLayout<timeval>.size))
+        }
+        _ = withUnsafePointer(to: &timeout) {
+            Darwin.setsockopt(socketFD, SOL_SOCKET, SO_SNDTIMEO, $0, socklen_t(MemoryLayout<timeval>.size))
+        }
+
+        var socketAddress = sockaddr_in()
+        socketAddress.sin_len = UInt8(MemoryLayout<sockaddr_in>.size)
+        socketAddress.sin_family = sa_family_t(AF_INET)
+        socketAddress.sin_port = in_port_t(port).bigEndian
+        guard inet_pton(AF_INET, address, &socketAddress.sin_addr) == 1 else { return false }
+
+        let connectResult = withUnsafePointer(to: &socketAddress) {
+            $0.withMemoryRebound(to: sockaddr.self, capacity: 1) {
+                Darwin.connect(socketFD, $0, socklen_t(MemoryLayout<sockaddr_in>.size))
+            }
+        }
+        guard connectResult == 0 else { return false }
+
+        let greeting: [UInt8] = [0x05, 0x01, 0x00]
+        let sentGreeting = greeting.withUnsafeBytes {
+            Darwin.send(socketFD, $0.baseAddress, $0.count, 0)
+        }
+        guard sentGreeting == greeting.count else { return false }
+        var greetingResponse = [UInt8](repeating: 0, count: 2)
+        let receivedGreeting = greetingResponse.withUnsafeMutableBytes {
+            Darwin.recv(socketFD, $0.baseAddress, $0.count, 0)
+        }
+        guard receivedGreeting == 2, greetingResponse == [0x05, 0x00] else { return false }
+
+        var request: [UInt8] = [0x05, 0x01, 0x00, 0x01]
+        request.append(contentsOf: targetIPv4)
+        request.append(contentsOf: [0x01, 0xBB]) // port 443
+        let sentRequest = request.withUnsafeBytes {
+            Darwin.send(socketFD, $0.baseAddress, $0.count, 0)
+        }
+        guard sentRequest == request.count else { return false }
+
+        var reply = [UInt8](repeating: 0, count: 4)
+        var receivedTotal = 0
+        while receivedTotal < 4 {
+            let chunk = reply.withUnsafeMutableBytes {
+                Darwin.recv(socketFD, $0.baseAddress!.advanced(by: receivedTotal), 4 - receivedTotal, 0)
+            }
+            if chunk <= 0 { return false }
+            receivedTotal += chunk
+        }
+        return reply[0] == 0x05 && reply[1] == 0x00
     }
     
     func getLNWAddress() -> String? {

@@ -1,5 +1,23 @@
 # CHANGELOG
 
+## MuseDPI iOS 0.5.1
+
+- Fix "VPN connected but all internet is gone" blackhole: the packet tunnel
+  now probes a real SOCKS5 CONNECT upstream (1.1.1.1:443, fallback
+  8.8.8.8:443) before reporting connected, instead of trusting the SOCKS
+  greeting alone. If upstream is unreachable the tunnel fails to start and
+  the system routes are never kept.
+- Core watchdog in the packet tunnel: if the ByeDPI core dies after being
+  reported connected, the tunnel is torn down with an error after two
+  failed checks (~10 s) so connectivity outside the tunnel is restored
+  instead of all traffic silently blackholing into a dead SOCKS listener.
+- Smart tunnel mode: the host restriction group is now inserted after the
+  global listener options and after a leading QUIC-drop group, instead of
+  at argv position 0.
+- The chosen DNS mode (plain/DoH/DoT and servers) is written to the tunnel
+  runtime log for diagnosis.
+- Version bump 0.5.0 → 0.5.1 (build 25).
+
 ## MuseDPI iOS 0.5.0
 
 - Custom Fake SNI: the tester/automation default is no longer hard-coded to
