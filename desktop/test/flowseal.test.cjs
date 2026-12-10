@@ -8,6 +8,7 @@ const { Controller, commandArgs } = require('../controller.cjs');
 const { profiles } = require('../profiles.cjs');
 
 test('all Flowseal payloads pass pinned SHA256 verification and reject paths', () => {
+  assert.equal(payloadOptions.length, 8);
   assert.equal(payloadBytes('standard'), null);
   for (const { id } of payloadOptions.slice(1)) assert.ok(payloadBytes(id).length >= 1200);
   assert.throws(() => payloadBytes('../../engine/ciadpi'), /Неизвестная/);
@@ -44,7 +45,7 @@ test('Flowseal payload is opt-in, does not add ports, and cannot silently fall b
 });
 
 test('profile definitions are unique and accepted by settings without duplicated ID lists', () => {
-  assert.equal(profiles.length, 8);
+  assert.equal(profiles.length, 12);
   assert.equal(new Set(profiles.map(profile => profile.id)).size, profiles.length);
   assert.equal(new Set(profiles.map(profile => JSON.stringify(profile.tls))).size, profiles.length);
   for (const profile of profiles) assert.equal(normalizeSettings({ ...defaults(), profile: profile.id }).profile, profile.id);
@@ -59,7 +60,7 @@ test('selection retains a report and does not restart an already winning profile
   controller.start = async () => assert.fail('already winning profile must not be restarted');
   controller.diagnose = async () => result;
   await controller.selectBest();
-  assert.equal(controller.state.selectionResults.length, 8);
+  assert.equal(controller.state.selectionResults.length, profiles.length);
   assert.equal(controller.state.profile, 'multisplit');
   assert.equal(controller.state.phase, 'running');
   const snapshot = controller.snapshot();

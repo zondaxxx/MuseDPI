@@ -18,10 +18,10 @@
 обрабатывает его ядром [ByeDPI](https://github.com/hufrea/byedpi) прямо на телефоне.
 Внешний VPN-сервер не используется.
 
-Для **Windows x64** доступна [MuseDPI Desktop Alpha 3](https://github.com/zondaxxx/MuseDPI/releases/tag/desktop-v0.1.0-alpha.3):
+Для **Windows x64** доступна [MuseDPI Desktop Alpha 4](https://github.com/zondaxxx/MuseDPI/releases/tag/desktop-v0.1.0-alpha.4):
 локальный SOCKS5 с выбором сервисов, IP-наборами и игровыми TCP/UDP-фильтрами.
 Постоянный порт, отменяемая диагностика и автоподбор в отдельном прокси.
-Восемь TCP-профилей, отчёт автоподбора, ручной выбор UDP-приманок и IP-набора Flowseal 1.10.4.
+Двенадцать TCP-профилей, отчёт автоподбора, ручной выбор UDP-приманок и IP-набора Flowseal 2.0.0.
 Desktop пока не создаёт системный туннель — трафик нужно направить в SOCKS5 из приложения.
 При обновлении с первой alpha один раз замените случайный порт в клиенте на **1080**
 или задайте свой. [Инструкция обновления](./desktop/README.md#обновление-с-alpha1).
@@ -88,7 +88,7 @@ Desktop пока не создаёт системный туннель — тр�
 
 ### Windows · Alpha
 
-1. Скачайте `MuseDPI-Desktop-0.1.0-alpha.1-windows-x64.zip` из [alpha-релиза](https://github.com/zondaxxx/MuseDPI/releases/tag/desktop-v0.1.0-alpha.1).
+1. Скачайте `MuseDPI-Desktop-0.1.0-alpha.4-windows-x64.zip` из [alpha-релиза](https://github.com/zondaxxx/MuseDPI/releases/tag/desktop-v0.1.0-alpha.4).
 2. Распакуйте всю папку и запустите `MuseDPI.exe`.
 3. Выберите сервисы, сохраните настройки, нажмите «Подключить».
 4. Укажите адрес SOCKS5 и DNS через прокси в браузере или приложении.
@@ -193,7 +193,7 @@ MuseDPI — производная работа от [mIwr/SwByeDPI](https://git
 Apple TCP-приёмы переведены в split/TLS-record/OOB, а две UDP-приманки включены
 с исходной MIT-лицензией. Windows-компоненты `winws`, zapret и WinDivert в
 приложение не входят.
-Проверка Flowseal 1.10.4 и границы переноса описаны в [таблице совместимости](./docs/FLOWSEAL-COMPATIBILITY.md).
+Проверка Flowseal 2.0.0 и границы переноса описаны в [таблице совместимости](./docs/FLOWSEAL-COMPATIBILITY.md).
 
 Полный перечень встроенного кода, зависимостей, источников доменных списков,
 транзитивных проектов и лицензий находится в

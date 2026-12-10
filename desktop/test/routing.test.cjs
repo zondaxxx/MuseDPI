@@ -62,7 +62,7 @@ test('native routing applies domains and IP sets without modifying excluded traf
   }
 });
 
-test('native game UDP rules and Flowseal bytes affect only selected ports and respect IP exclusions', { skip: !process.env.MUSE_TEST_ENGINE, timeout: 60000 }, async () => {
+test('native game UDP rules and Flowseal bytes affect only selected ports and respect IP exclusions', { skip: !process.env.MUSE_TEST_ENGINE, timeout: 90000 }, async () => {
   const receiver = dgram.createSocket('udp4');
   receiver.bind(0, '127.0.0.1');
   await once(receiver, 'listening');

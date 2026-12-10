@@ -1,14 +1,13 @@
 # Flowseal и MuseDPI: что переносится
 
-Проверено **12 ноября 2026**. Последний релиз upstream —
-[1.10.4](https://github.com/Flowseal/zapret-discord-youtube/releases/tag/1.10.4),
-опубликован 20 октября 2026. Данные зафиксированы на
-[коммите 2401b7a](https://github.com/Flowseal/zapret-discord-youtube/tree/2401b7a13837139b0265632464ba563dddbf80d8)
-от 4 ноября 2026, включающем обновление IP-набора после релиза.
+Проверено **10 декабря 2026**. Последний релиз upstream —
+[2.0.0](https://github.com/Flowseal/zapret-discord-youtube/releases/tag/2.0.0),
+опубликован 3 декабря 2026. Данные зафиксированы на
+[коммите 7c8937d](https://github.com/Flowseal/zapret-discord-youtube/tree/7c8937de28e0cf6534e565f2ee3820450018e7f0).
 
-## Desktop alpha.3
+## Desktop alpha.4
 
-- Четыре оригинальные UDP-приманки: Game, Discord, QUIC Google и QUIC Steam Chat.
+- Семь оригинальных UDP-приманок: Game, Discord, QUIC Google, QUIC Google 2, QUIC Google 3, QUIC Steam Chat и QUIC Rutube.
   Это не исполняемый код; каждая проверяется по размеру и SHA-256 перед использованием.
   ByeDPI получает двоичный временный файл через `-l`, без необходимости мобильного `hex:`-патча.
 - По умолчанию остаётся стандартная приманка, игровой фильтр выключен, UDP-порты пусты.
@@ -23,18 +22,21 @@
   Импорт добавляет набор в черновик, не включает режим и не сохраняет настройки автоматически.
   Это широкий upstream-набор, а не точный список выбранных сервисов; нужна проверка перед применением.
 
-Восемь TCP/TLS-профилей desktop — стратегии **ByeDPI 0.17.3**, не копии Flowseal BAT.
-`hostfakesplit`, `split-seqovl`, `fooling=ts`, TCP fake injection и фильтрация Discord/STUN
-по L7 из winws не эмулируются. WinDivert, службы, драйверы и права администратора не добавлены.
+Двенадцать TCP/TLS-профилей desktop — стратегии **ByeDPI 0.17.3**, не копии Flowseal BAT.
+`winws2`, Lua-скрипты десинхронизации (`wssize`, `Youtube WS`, `quic-upgrade`), `hostfakesplit`,
+`seqovl`, `fooling`, TCP fake injection и фильтрация Discord/STUN по L7 не эмулируются.
+WinDivert, службы, драйверы и права администратора не добавлены.
 Автоподбор измеряет HTTP только, не сравнивает UDP-приманки и не проверяет игровые сессии.
 
 ## Мобильный каталог
 
-Поколение 7 добавляет четыре общих TLS/HTTP-кандидата с раздельными протокольными группами.
-Старые Flowseal-производные записи сохранены, их источники закреплены и ограничения уточнены.
-Google QUIC (`f4589c57…`) и Discord (`2fe18b3b…`) остались побайтно прежними:
-смена версии upstream сама по себе не является изменением этих приманок.
-Новые desktop Game/Steam-приманки не добавляются в мобильный каталог автоматически.
+Поколение 8 сохраняет 17 прежних стратегий и добавляет 7 новых записей (всего 24 активных):
+пять профилей TCP/TLS с раздельными протокольными группами (`multidisorder-mid`, `sni-bounds`,
+`record-disorder`, `oob-record`, `tlsminor-mid`) и два профиля с новыми UDP-приманками из
+Flowseal 2.0.0 (`quic_initial_www_google_com_2.bin` и `quic_initial_rutube_ru.bin`).
+Google QUIC (`f4589c57…`), Discord (`2fe18b3b…`), Game (`e065870c…`) и Steam Chat (`1da14071…`)
+остались побайтно прежними. Новые desktop-приманки QUIC Google 3 и Steam Chat не добавляются в
+мобильный каталог автоматически.
 
 ## Проверяемость
 

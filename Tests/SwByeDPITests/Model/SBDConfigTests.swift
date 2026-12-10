@@ -16,6 +16,20 @@ final class SBDConfigTests: XCTestCase {
             XCTAssertEqual(SBDConfig(commandArgs: arguments).validatedCmdArgs, arguments)
         }
     }
+
+    func testGenerationEightTLSProfilesRemainIntact() {
+        let variants = [
+            ["-d1", "-d0+sm"],
+            ["-s0+s", "-s3+s", "-s-1+se"],
+            ["-r0+sm", "-d1", "-d3+s"],
+            ["-o1", "-r-5+se"],
+            ["-s1", "-s0+sm", "-m4"]
+        ]
+        for variant in variants {
+            let arguments = ["-Kt", "-H:discord.com youtube.com"] + variant + ["-An", "-Kh", "-H:discord.com youtube.com", "-Mh,d,r", "-s1+h", "-An"]
+            XCTAssertEqual(SBDConfig(commandArgs: arguments).validatedCmdArgs, arguments)
+        }
+    }
     
     func testArgsValidator() {
         let expectedArgs: [String] = ["-i", "127.0.0.1", "-p", "1080", "-b", "1024", "-c", "512", "-s", "1"]

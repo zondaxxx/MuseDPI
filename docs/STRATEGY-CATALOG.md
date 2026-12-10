@@ -33,6 +33,19 @@ swift scripts/validate_strategy_catalog.swift strategy-catalog.json strategy-cat
 Скрипт подписи проверяет результат встроенным ключом доверия перед заменой
 файла подписи. Неподходящий приватный ключ не повредит действующий каталог.
 
+## Поколение 8 · 10 декабря 2026
+
+Каталог сохраняет все 17 действующих стратегий без изменения команд и добавляет
+семь новых профилей (всего 24 активных): пять общих TCP/TLS-кандидатов с раздельными
+протокольными группами (`multidisorder-mid`, `sni-bounds`, `record-disorder`,
+`oob-record`, `tlsminor-mid`) и два профиля с новыми UDP-приманками из
+[Flowseal 2.0.0](https://github.com/Flowseal/zapret-discord-youtube/releases/tag/2.0.0)
+(`quic_initial_www_google_com_2.bin` и `quic_initial_rutube_ru.bin`, снимок
+`7c8937de28e0cf6534e565f2ee3820450018e7f0`). Рабочий пресет автоматически не заменяется.
+
+Все 24 активные записи проверены запуском встроенного patched-ядра с SOCKS5-рукопожатием
+(`scripts/test_strategy_candidates.py`) и тестами Apple-валидатора `SBDConfigTests`.
+
 ## Поколение 7 · 12 ноября 2026
 
 Каталог сохраняет 13 существующих стратегий и добавляет четыре экспериментальных
