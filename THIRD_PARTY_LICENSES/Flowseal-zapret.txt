@@ -25,29 +25,17 @@ Source repositories:
 - https://github.com/Flowseal/zapret-discord-youtube
 - https://github.com/bol-van/zapret
 
-MuseDPI's signed strategy catalog embeds the following unmodified binary
-payloads as hexadecimal strings:
-- bin/quic_initial_www_google_com.bin
+MuseDPI's signed strategy catalog (verified 2026-12-10 against Flowseal 2.0.0,
+commit 7c8937de28e0cf6534e565f2ee3820450018e7f0) embeds the following unmodified
+binary payloads as hexadecimal strings:
+- bin/quic_initial_www_google_com.bin (1200 bytes)
   SHA-256 f4589c57749f956bb30538197a521d7005f8b0a8723b4707e72405e51ddac50a
 - bin/quic_initial_www_google_com_2.bin (1250 bytes)
   SHA-256 0a396c1cc4114927e543a708cb674cffcf8d88147df5f4871fd7d83d4a3fc1cd
 - bin/quic_initial_rutube_ru.bin (1357 bytes)
   SHA-256 74b1dfbdec125263c9407436658b0a848b8f0a934b8063d11571a6a2146a4a7b
-- bin/ACTIVE_DISCORD_UDP.bin
+- bin/ACTIVE_DISCORD_UDP.bin (1200 bytes)
   SHA-256 2fe18b3bd20807d36704d0b072092ee49ae84edca907a4420ab9a0f0f28fddcf
-
-Desktop data snapshot checked 2026-12-10, release 2.0.0:
-https://github.com/Flowseal/zapret-discord-youtube/tree/7c8937de28e0cf6534e565f2ee3820450018e7f0
-The Google QUIC, Google QUIC 2, Rutube QUIC, and Discord payloads above are also included unmodified in desktop.
-Additional unmodified payloads:
-- bin/ACTIVE_GAME_UDP.bin (1250 bytes)
-  SHA-256 e065870cb0d13152e6132807bbf42218a9e7cd8d96f5602b61674cc540f3a56e
-- bin/quic_initial_www_google_com_3.bin (1200 bytes)
-  SHA-256 790ebc8b60f2cf0c84ba6ed3c8ab2573353e4771fb44cb43185b7ef9ba372ce8
-- bin/quic_initial_steam_chat_com.bin (1357 bytes)
-  SHA-256 1da1407166f5d2ade80f1d3c86d828178e13f08050c40fda2b0a4d276318642a
-- lists/ipset-all.txt.backup (577240 bytes, 33336 entries, stored losslessly as gzip)
-  SHA-256 63823a2023139b764f93338ffba5836ad92c8c4f5b114205912d710d09a592ab
 
 No winws, winws2, Lua desync scripts, or WinDivert binaries are included. MuseDPI's TCP strategies are ByeDPI
 adaptations, not equivalent implementations of the current Flowseal BAT files.

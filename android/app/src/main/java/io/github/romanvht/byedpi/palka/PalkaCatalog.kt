@@ -76,8 +76,8 @@ private data class CatalogCacheEntry(val data: String, val signature: String, va
  */
 object PalkaCatalog {
     private const val TAG = "PalkaCatalog"
-    const val CATALOG_URL = "https://raw.githubusercontent.com/zondaxxx/PalkaDPI/main/strategy-catalog.json"
-    const val SIGNATURE_URL = "https://raw.githubusercontent.com/zondaxxx/PalkaDPI/main/strategy-catalog.json.sig"
+    const val CATALOG_URL = "https://raw.githubusercontent.com/zondaxxx/MuseDPI/main/strategy-catalog.json"
+    const val SIGNATURE_URL = "https://raw.githubusercontent.com/zondaxxx/MuseDPI/main/strategy-catalog.json.sig"
     private const val PUBLIC_KEY_BASE64 = "18bFOLUFcXXG6/56v8NnWS/SO6SxTxFIhdD5Vmz43jg="
     private const val MAX_BYTES = 512 * 1024
     private const val CACHE_FILE = "palka_catalog_cache.json"

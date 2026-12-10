@@ -18,13 +18,9 @@
 обрабатывает его ядром [ByeDPI](https://github.com/hufrea/byedpi) прямо на телефоне.
 Внешний VPN-сервер не используется.
 
-Для **Windows x64** доступна [MuseDPI Desktop Alpha 4](https://github.com/zondaxxx/MuseDPI/releases/tag/desktop-v0.1.0-alpha.4):
-локальный SOCKS5 с выбором сервисов, IP-наборами и игровыми TCP/UDP-фильтрами.
-Постоянный порт, отменяемая диагностика и автоподбор в отдельном прокси.
-Двенадцать TCP-профилей, отчёт автоподбора, ручной выбор UDP-приманок и IP-набора Flowseal 2.0.0.
-Desktop пока не создаёт системный туннель — трафик нужно направить в SOCKS5 из приложения.
-При обновлении с первой alpha один раз замените случайный порт в клиенте на **1080**
-или задайте свой. [Инструкция обновления](./desktop/README.md#обновление-с-alpha1).
+Для **Windows** развитие десктопного клиента перенесено в отдельный проект
+**[Wakizashi](https://github.com/zondaxxx/Wakizashi)** — GUI-оболочку для Flowseal Zapret (`winws2`/`winws`).
+MuseDPI развивается как мобильное приложение для **iOS и Android**.
 
 > MuseDPI не скрывает IP-адрес, не меняет страну и не добавляет VPN-шифрование.
 > Системный VPN нужен только для маршрутизации трафика в локальное ядро.
@@ -86,16 +82,10 @@ Desktop пока не создаёт системный туннель — тр�
 
 ## Быстрый старт
 
-### Windows · Alpha
+### Windows
 
-1. Скачайте `MuseDPI-Desktop-0.1.0-alpha.4-windows-x64.zip` из [alpha-релиза](https://github.com/zondaxxx/MuseDPI/releases/tag/desktop-v0.1.0-alpha.4).
-2. Распакуйте всю папку и запустите `MuseDPI.exe`.
-3. Выберите сервисы, сохраните настройки, нажмите «Подключить».
-4. Укажите адрес SOCKS5 и DNS через прокси в браузере или приложении.
-
-Это ранняя неподписанная сборка. Игровой UDP-режим экспериментальный; HTTP-проверки
-не подтверждают работоспособность игр, звонков или видео. Подробности и сборка из
-исходников — [desktop/README.md](./desktop/README.md).
+Для Windows используйте отдельный проект **[Wakizashi](https://github.com/zondaxxx/Wakizashi)** (GUI для Flowseal Zapret).
+Десктопный прототип в этом репозитории больше не развивается; старые alpha-сборки сохранены в релизах для истории.
 
 ### Android
 
@@ -178,7 +168,6 @@ Sources/ByeDPIC/                 встроенное C-ядро byedpi
 Sources/ByeDPIKit/               Swift-обёртка над ядром
 Sources/SwByeDPI/                модели, списки и диагностика
 android/                         Android-приложение (Kotlin/Compose, byedpi + hev-socks5-tunnel)
-desktop/                         Windows x64 Alpha (Electron + локальный SOCKS5)
 strategy-catalog.json            обновляемый онлайн-каталог
 strategy-catalog.json.sig        подпись каталога Ed25519
 scripts/                         сборка и валидация

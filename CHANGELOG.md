@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## MuseDPI · iOS 0.4.9 / Android 0.5.2 — 10.12.2026
+
+- Подписанный каталог стратегий обновлён до поколения 8 (24 активные стратегии): добавлены 5 новых профилей TCP/TLS с раздельными протокольными группами (`multidisorder-mid`, `sni-bounds`, `record-disorder`, `oob-record`, `tlsminor-mid`) и 2 профиля с новыми UDP-приманками из Flowseal 2.0.0 (`QUIC Google v2` и `QUIC Rutube`); все 17 прежних стратегий сохранены без изменений.
+- В Android-приложении URL онлайн-каталога обновлён на `zondaxxx/MuseDPI`.
+- Десктопный прототип (`desktop/`) удалён из MuseDPI в пользу отдельного проекта [Wakizashi](https://github.com/zondaxxx/Wakizashi) для Windows.
+
 ## MuseDPI rebrand — 03.10.2026
 
 - Compact connection cards bring service responses closer to the first screen on both platforms.
