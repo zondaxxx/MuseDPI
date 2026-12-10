@@ -1,136 +1,169 @@
-<p align="center">
-  <img src="./RepoAssets/muse-banner.png" width="100%" alt="MuseDPI for iOS and Android" />
-</p>
+<div align="center">
 
-<p align="center">
-  <a href="https://github.com/zondaxxx/MuseDPI/actions/workflows/build-release.yml"><img src="https://github.com/zondaxxx/MuseDPI/actions/workflows/build-release.yml/badge.svg" alt="iOS build" /></a>
-  <a href="https://github.com/zondaxxx/MuseDPI/actions/workflows/android.yml"><img src="https://github.com/zondaxxx/MuseDPI/actions/workflows/android.yml/badge.svg" alt="Android build" /></a>
-  <a href="https://github.com/zondaxxx/MuseDPI/releases"><img src="https://img.shields.io/github/v/release/zondaxxx/MuseDPI?color=ffffff&label=release&labelColor=09090d" alt="Latest release" /></a>
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-ffffff?labelColor=09090d" alt="AGPL-3.0" /></a>
-  <img src="https://img.shields.io/badge/iOS-14%2B-ffffff?labelColor=09090d" alt="iOS 14+" />
-  <img src="https://img.shields.io/badge/Android-5%2B-ffffff?labelColor=09090d" alt="Android 5+" />
-</p>
+<img src="./RepoAssets/muse-banner.png" alt="MuseDPI — локальный обход DPI для iPhone и Android" width="100%" />
+
+<br /><br />
 
 # MuseDPI
 
-Локальный обход DPI для **iPhone и Android** с одинаковым интерфейсом. Приложение
-поднимает системный VPN-туннель, направляет трафик в локальный SOCKS-прокси и
-обрабатывает его ядром [ByeDPI](https://github.com/hufrea/byedpi) прямо на телефоне.
-Внешний VPN-сервер не используется.
+**Локальный обход DPI для iPhone и Android с единым морским интерфейсом на базе [ByeDPI](https://github.com/hufrea/byedpi)**  
+Без внешнего VPN-сервера · Подписанный онлайн-каталог стратегий (`Ed25519`) · Диагностика DNS / TLS / HTTP / 256 КБ
 
-Для **Windows** развитие десктопного клиента перенесено в отдельный проект
-**[Wakizashi](https://github.com/zondaxxx/Wakizashi)** — GUI-оболочку для Flowseal Zapret (`winws2`/`winws`).
-MuseDPI развивается как мобильное приложение для **iOS и Android**.
+<p>
+  <a href="https://github.com/zondaxxx/MuseDPI/releases/tag/android-v0.5.2">
+    <img src="https://img.shields.io/badge/Android-0.5.2-4dc4c2?style=for-the-badge&labelColor=06131c&logo=android&logoColor=4dc4c2" alt="Android 0.5.2" />
+  </a>
+  <a href="https://github.com/zondaxxx/MuseDPI/releases/tag/v0.4.9">
+    <img src="https://img.shields.io/badge/iOS-0.4.9-2b9eb3?style=for-the-badge&labelColor=06131c&logo=apple&logoColor=dff5f1" alt="iOS 0.4.9" />
+  </a>
+  <a href="https://github.com/zondaxxx/MuseDPI/releases">
+    <img src="https://img.shields.io/github/downloads/zondaxxx/MuseDPI/total?style=for-the-badge&color=1f7a8c&labelColor=06131c&label=Downloads" alt="Downloads" />
+  </a>
+  <a href="https://github.com/zondaxxx/MuseDPI/actions/workflows/build-release.yml">
+    <img src="https://img.shields.io/github/actions/workflow/status/zondaxxx/MuseDPI/build-release.yml?branch=main&style=for-the-badge&label=iOS%20CI&labelColor=06131c&logo=githubactions" alt="iOS CI" />
+  </a>
+  <a href="https://github.com/zondaxxx/MuseDPI/actions/workflows/android.yml">
+    <img src="https://img.shields.io/github/actions/workflow/status/zondaxxx/MuseDPI/android.yml?branch=main&style=for-the-badge&label=Android%20CI&labelColor=06131c&logo=githubactions" alt="Android CI" />
+  </a>
+  <a href="./LICENSE">
+    <img src="https://img.shields.io/badge/License-AGPL--3.0-3caea3?style=for-the-badge&labelColor=06131c" alt="AGPL-3.0" />
+  </a>
+</p>
 
-> MuseDPI не скрывает IP-адрес, не меняет страну и не добавляет VPN-шифрование.
-> Системный VPN нужен только для маршрутизации трафика в локальное ядро.
+<p>
+  <a href="#быстрая-загрузка">Скачать</a> ·
+  <a href="#скриншоты-интерфейса">Скриншоты</a> ·
+  <a href="#возможности">Возможности</a> ·
+  <a href="#онлайн-каталог-стратегий">Каталог стратегий</a> ·
+  <a href="#сборка-и-структура">Сборка</a> ·
+  <a href="#безопасность-и-лицензии">Безопасность</a>
+</p>
 
-[Визуальная система MuseDPI](./docs/MUSEDPI-BRAND.md): глубокий морской синий,
-морское стекло, спокойные волны и логотип «m».
+</div>
 
-## Скриншоты
+---
+
+> [!NOTE]
+> **Локальная обработка без удалённых серверов.** MuseDPI поднимает системный VPN-туннель только для маршрутизации трафика в локальное ядро ByeDPI прямо на телефоне. Приложение **не скрывает IP-адрес**, **не меняет страну** и не добавляет VPN-шифрование.
+
+> [!TIP]
+> **Ищете версию для Windows?** Десктопный клиент полностью перенесён в отдельный проект **[Wakizashi (`脇差`)](https://github.com/zondaxxx/Wakizashi)** — эстетичную GUI-оболочку для Flowseal Zapret (`winws2` / `winws`). В MuseDPI фокус сосредоточен на **iOS и Android** (старые alpha-сборки сохранены в истории релизов).
+
+---
+
+## Быстрая загрузка
+
+| Платформа | Актуальный релиз | Что внутри | Скачать |
+|---|---|---|---|
+| **Android `5.0+`** | `android-v0.5.2` | Подписанные APK (`universal` для большинства устройств и отдельные ABI) + `SHA-256`. Обновление поверх старой MuseDPI / PalkaDPI без потери данных | [**Скачать `MuseDPI-0.5.2-universal-release.apk`**](https://github.com/zondaxxx/MuseDPI/releases/download/android-v0.5.2/MuseDPI-0.5.2-universal-release.apk) · [`Все APK и SHA256`](https://github.com/zondaxxx/MuseDPI/releases/tag/android-v0.5.2) |
+| **iOS `14+`** | `v0.4.9` | Неподписанная IPA с приложением, `ByeByeDPITun.appex` и `PalkaWidget.appex` + `SHA-256`. Требуется собственная подпись с Network Extension и App Groups | [**Скачать `MuseDPI-0.4.9-unsigned.ipa`**](https://github.com/zondaxxx/MuseDPI/releases/download/v0.4.9/MuseDPI-0.4.9-unsigned.ipa) · [`Страница релиза`](https://github.com/zondaxxx/MuseDPI/releases/tag/v0.4.9) |
+| **Windows `10/11`** | Отдельный проект | Полноценный клиент с `winws2` / `winws`, Sakura-установщиком и автофиксом | [**Перейти в `zondaxxx/Wakizashi`**](https://github.com/zondaxxx/Wakizashi) |
+
+### Установка на Android
+1. Скачайте [`MuseDPI-0.5.2-universal-release.apk`](https://github.com/zondaxxx/MuseDPI/releases/download/android-v0.5.2/MuseDPI-0.5.2-universal-release.apk) (или сборку под нужную архитектуру со страницы релиза).
+2. Установите APK, откройте приложение и нажмите **«Подключить»** — система запросит разрешение на создание локального VPN.
+3. Если нужные сервисы не открываются — откройте **«Автоматическая настройка» → «Подобрать и подключить»**.
+
+### Установка на iOS
+1. Скачайте [`MuseDPI-0.4.9-unsigned.ipa`](https://github.com/zondaxxx/MuseDPI/releases/download/v0.4.9/MuseDPI-0.4.9-unsigned.ipa).
+2. Подпишите расширения `PalkaWidget.appex` и `ByeByeDPITun.appex`, затем основное приложение (нужны три App ID и provisioning profiles с общим App Group; entitlement `packet-tunnel-provider` требуется только туннелю).
+3. Установите подписанную IPA на физический iPhone, выберите сервисы и запустите **«Автонастройка»**.
+
+<details>
+<summary>Подробнее о подписи iOS и сборке Android из исходников</summary>
+
+- **iOS:** одного обычного сертификата разработчика без App Group и Network Extension недостаточно. Подробное руководство: [PALKA-README.md](./PALKA-README.md).
+- **Android:** сборка из исходников, режимы работы и описание архитектуры — в [android/PALKA-README.md](./android/PALKA-README.md).
+- **Бренд и совместимость обновлений:** идентификаторы `applicationId`, Bundle ID, App Group и ключи настроек сохранены; визуальная система описана в [docs/MUSEDPI-BRAND.md](./docs/MUSEDPI-BRAND.md).
+
+</details>
+
+---
+
+## Скриншоты интерфейса
+
+Обе платформы используют единую морскую палитру (`#06131c` · `#122430` · `#4dc4c2` · `#dff5f1`), одинаковый порядок экранов и общий подписанный каталог.
 
 ### Android · главный экран и диагностика
-
-<p align="center">
-  <img src="./RepoAssets/screens/muse-android-home.png" width="280" alt="MuseDPI Android: главный экран с HTTP-откликом Discord и YouTube" />
-  <img src="./RepoAssets/screens/muse-android-diagnostics.png" width="280" alt="MuseDPI Android: реальные результаты DNS, TLS, HTTP и загрузки 256 КБ" />
-</p>
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <b>Главный экран и HTTP-отклик</b><br /><br />
+      <img src="./RepoAssets/screens/muse-android-home.png" width="280" alt="MuseDPI Android: главный экран с HTTP-откликом Discord и YouTube" />
+    </td>
+    <td width="50%" align="center">
+      <b>Диагностика DNS / TLS / HTTP / 256 КБ</b><br /><br />
+      <img src="./RepoAssets/screens/muse-android-diagnostics.png" width="280" alt="MuseDPI Android: реальные результаты DNS, TLS, HTTP и загрузки 256 КБ" />
+    </td>
+  </tr>
+</table>
 
 ### iPhone · настройки, сервисы и сети
+<table>
+  <tr>
+    <td width="33.3%" align="center">
+      <b>Быстрые настройки и стратегии</b><br /><br />
+      <img src="./RepoAssets/screens/muse-ios-settings.png" width="240" alt="MuseDPI iPhone: быстрые настройки и стратегии" />
+    </td>
+    <td width="33.3%" align="center">
+      <b>Выбор защищаемых сервисов</b><br /><br />
+      <img src="./RepoAssets/screens/muse-ios-services.png" width="240" alt="MuseDPI iPhone: выбор защищаемых сервисов" />
+    </td>
+    <td width="33.3%" align="center">
+      <b>Wi-Fi, LTE, On Demand и откат</b><br /><br />
+      <img src="./RepoAssets/screens/muse-ios-networks.png" width="240" alt="MuseDPI iPhone: Wi-Fi, мобильная сеть, On Demand и восстановление" />
+    </td>
+  </tr>
+</table>
 
-<p align="center">
-  <img src="./RepoAssets/screens/muse-ios-settings.png" width="260" alt="MuseDPI iPhone: быстрые настройки и стратегии" />
-  <img src="./RepoAssets/screens/muse-ios-services.png" width="260" alt="MuseDPI iPhone: выбор защищаемых сервисов" />
-  <img src="./RepoAssets/screens/muse-ios-networks.png" width="260" alt="MuseDPI iPhone: Wi-Fi, мобильная сеть, On Demand и восстановление" />
-</p>
+<details>
+<summary>Примечание о среде съёмки скриншотов</summary>
 
-Снимки сделаны в Android Emulator и iPhone 17 Pro Max Simulator.
-На Android показаны **реальные HTTP-измерения**, не демонстрационные значения:
-оба сервиса ответили, полная диагностика выполнила по три успешных запроса
-и проверила загрузку 256 КБ. Эмулятор использует подключение Mac с действующим VPN;
-эти результаты не подтверждают обход DPI в LTE-сети телефона.
-В iPhone Simulator проверка упёрлась в DNS, поэтому здесь показаны настройки,
-а не выдуманные задержки. Старые файлы без префикса `muse-` показывают предыдущий интерфейс.
+Снимки сделаны в Android Emulator и iPhone 17 Pro Max Simulator. На Android показаны реальные HTTP-измерения (оба сервиса ответили, полная диагностика выполнила по три запроса и загрузила 256 КБ через подключение Mac), но тесты в эмуляторе не подтверждают работу в LTE-сети оператора. В iPhone Simulator проверка упёрлась в DNS, поэтому показаны экраны настроек без выдуманных задержек.
+
+</details>
+
+---
 
 ## Возможности
 
-Общее для обеих платформ — один дизайн, один подписанный каталог, одни и те же пробы:
+- **Подключение в одно касание:** компактная карточка состояния, счётчики трафика туннеля и медианный HTTP round trip выбранных сервисов прямо на главном экране.
+- **Сервисы из коробки и свои домены:** Discord, YouTube, Instagram, TikTok, X / Twitter, Telegram и произвольные пользовательские домены.
+- **Честная диагностика 256 КБ:** проверяет не только DNS, TLS и HTTP-заголовок, но и скачивание реального 256 КБ-объекта — ловит сценарий ТСПУ «рукопожатие проходит, поток зависает».
+- **Умное восстановление и сети:** отдельные профили стратегий для Wi-Fi и мобильной сети, предложение ранее рабочей стратегии после двух неудачных проверок.
+- **Блокировка QUIC (UDP 443):** переводит HTTP/3-клиенты (например, мобильный YouTube) на TCP-стратегию без ожидания таймаута QUIC.
+- **Приватность и локальность:** без аккаунтов, телеметрии и облачных прокси; приватный JSON-отчёт для поддержки не содержит IP-адресов и содержимого трафика; русский и английский язык.
 
-- одно понятное действие «Подключить» на главном экране;
-- автоматический подбор стратегии по выбранным сервисам;
-- Discord, YouTube, Instagram, TikTok, X/Twitter, Telegram и свои домены;
-- подробная диагностика DNS, TLS и HTTP плюс загрузка 256 КБ с реального домена доставки:
-  видно, когда ТСПУ пропускает рукопожатие и замораживает поток;
-- умное восстановление: после двух неудачных проверок — предложение ранее рабочей стратегии;
-- профили стратегий для Wi-Fi и мобильной сети;
-- подписанный Ed25519 онлайн-каталог с поиском, избранным, историей и офлайн-откатом;
-- блокировка QUIC (UDP 443), чтобы HTTP/3-клиенты сразу уходили на TCP-стратегию;
-- журнал подключения и счётчики трафика туннеля на главном экране;
-- приватный JSON-отчёт для поддержки без IP-адресов и содержимого трафика;
-- работа без аккаунтов, аналитики и удалённого сервера; русский и английский интерфейс.
-
-| | iOS | Android |
+| Возможность | iOS | Android |
 |---|---|---|
-| Автоподбор | предпроверка без туннеля + подтверждение топ-3 через VPN | каждая стратегия проверяется прямо через локальное ядро — без перезапуска туннеля |
-| Стратегии | split / disorder / OOB / TLS-record + UDP-фейки | всё то же **плюс TCP-фейки** (`-f`, TTL) и «Расширенный подбор» из 60 стратегий ByeByeDPI |
-| Выбор приложений | — (iOS не умеет) | раздельное туннелирование: все / кроме / только выбранные |
-| Режим | VPN | VPN или только SOCKS5-прокси |
-| Автозапуск | VPN On Demand | при включении телефона, при открытии, «Постоянная VPN» Android |
-| Быстрый доступ | виджет, Siri/Shortcuts | плитка в шторке, ярлыки |
-| Экспертный режим | DNS, прокси, списки, тестер | классический экран ByeByeDPI: командная строка, UI-редактор, тестер |
+| **Автоподбор** | Предпроверка без туннеля + подтверждение топ-3 через VPN | Проверка каждой стратегии в процессе через локальное ядро без перезапуска туннеля |
+| **Стратегии** | `split` / `disorder` / `OOB` / `TLS-record` + UDP-приманки | Всё то же **плюс TCP-фейки** (`-f`, TTL) и расширенный подбор из **60 стратегий ByeByeDPI** |
+| **Выбор приложений** | — (ограничение iOS) | Раздельное туннелирование: все / кроме выбранных / только выбранные |
+| **Режим работы** | Системный VPN | Системный VPN или локальный SOCKS5-прокси |
+| **Автозапуск** | VPN On Demand (Wi-Fi / сотовая сеть) | При включении, при открытии, «Постоянная VPN» Android |
+| **Быстрый доступ** | Виджет, Siri / Shortcuts | Плитка в шторке быстрых настроек, ярлыки |
+| **Экспертный режим** | DNS, прокси, списки, тестер | Классический экран ByeByeDPI: командная строка, UI-редактор, тестер |
 
-## Быстрый старт
+---
 
-### Windows
+## Онлайн-каталог стратегий
 
-Для Windows используйте отдельный проект **[Wakizashi](https://github.com/zondaxxx/Wakizashi)** (GUI для Flowseal Zapret).
-Десктопный прототип в этом репозитории больше не развивается; старые alpha-сборки сохранены в релизах для истории.
+Приложения загружают [`strategy-catalog.json`](./strategy-catalog.json) и отделённую подпись [`strategy-catalog.json.sig`](./strategy-catalog.json.sig) по HTTPS — стратегии обновляются без перевыпуска приложений.
 
-### Android
+- **Поколение 8 · 24 активные стратегии:** сохранены все 17 прежних стратегий и добавлены 7 новых — 5 профилей TCP/TLS с раздельными протокольными группами (`multidisorder-mid`, `sni-bounds`, `record-disorder`, `oob-record`, `tlsminor-mid`) и 2 профиля с новыми UDP-приманками из **Flowseal 2.0.0** (`QUIC Google v2` и `QUIC Rutube`).
+- **Криптографическая проверка:** встроенный публичный ключ `Ed25519` проверяет точные байты JSON до декодирования, версию схемы (`2`), совместимость с версией приложения/ядра, отозванные ID и допустимость аргументов ByeDPI.
+- **Офлайн-откат:** 3 последних проверенных поколения кэшируются локально — в настройках можно откатиться на предыдущее поколение.
 
-1. Скачайте APK из [релизов `android-v*`](https://github.com/zondaxxx/MuseDPI/releases)
-   (`MuseDPI-*-universal-release.apk` подходит для всех телефонов).
-2. Установите, откройте и нажмите «Подключить» — Android попросит разрешение на VPN.
-3. Если сервисы не открываются — «Автоматическая настройка» → «Подобрать и подключить».
+Подробнее: [описание каталога](./docs/STRATEGY-CATALOG.md) · [совместимость с Flowseal 2.0.0](./docs/FLOWSEAL-COMPATIBILITY.md).
 
-Сборка из исходников — в [android/PALKA-README.md](./android/PALKA-README.md).
+---
 
-### iOS
+## Сборка и структура
 
-1. Скачайте unsigned IPA из [релизов iOS](https://github.com/zondaxxx/MuseDPI/releases) (теги `v*`, не `android-v*`). Старые сборки называются `PalkaDPI-unsigned.ipa`, новые — `MuseDPI-unsigned.ipa`.
-2. Подпишите `PalkaWidget.appex`, затем `ByeByeDPITun.appex`, затем основное приложение.
-3. Установите IPA на физический iPhone.
-4. Выберите нужные сервисы и нажмите «Автонастройка» — приложение само проверит стратегии.
-5. Разрешите добавление VPN-конфигурации и сохраните найденный вариант для текущей сети.
+<details>
+<summary>Сборка iOS (`SwByeDPI.xcodeproj` / `build_unsigned_ipa.sh`) и Android (`Gradle`)</summary>
 
-Нужны три App ID/provisioning profile: приложение, `.widget` и `.tun`. Все три
-должны иметь один App Group; entitlement `packet-tunnel-provider` нужен только
-туннелю. Одного сертификата разработчика недостаточно.
-
-Подробная инструкция: [PALKA-README.md](./PALKA-README.md).
-
-## Онлайн-стратегии
-
-Приложение загружает [strategy-catalog.json](./strategy-catalog.json) и его
-[отделённую подпись](./strategy-catalog.json.sig) напрямую из этого репозитория
-по HTTPS. Каталог можно безопасно обновлять без перевыпуска IPA.
-
-Перед применением MuseDPI проверяет Ed25519-подпись, схему, совместимость с
-версией приложения и ядра, отозванные записи, HTTPS-источники и аргументы ByeDPI.
-Три последних проверенных поколения доступны офлайн; из настроек можно выполнить
-откат на предыдущее поколение.
-
-Как добавить профиль: [docs/STRATEGY-CATALOG.md](./docs/STRATEGY-CATALOG.md).
-
-## Диагностика сервисов
-
-Главный экран делает несколько небольших HTTPS-запросов к официальным адресам
-выбранных сервисов. Это не ICMP-ping: приложение показывает медианный HTTP round
-trip, а подробный экран отдельно отображает DNS, TLS и HTTP. При активном туннеле
-запросы проходят через текущую конфигурацию MuseDPI.
-
-## Сборка
+**iOS** (Xcode 16.x на macOS, для CI используется `macos-15` и закреплённый `Tun2SocksKit 5.16.0`):
 
 ```bash
 git clone https://github.com/zondaxxx/MuseDPI.git
@@ -138,72 +171,57 @@ cd MuseDPI
 open SwByeDPI.xcodeproj
 ```
 
-Выберите схему `ByeByeDPI`, укажите Team, Bundle ID и App Group для приложения,
-виджета и Packet Tunnel extension. Для unsigned IPA с полным Xcode:
+Укажите Team, Bundle ID и общий App Group для приложения, виджета и Packet Tunnel extension. Сборка неподписанной IPA:
 
 ```bash
 PALKA_BUNDLE_ID=your.unique.palkadpi \
 PALKA_APP_GROUP=group.your.unique.palkadpi \
 ./scripts/build_unsigned_ipa.sh
+# Результат: packages/MuseDPI-unsigned.ipa
 ```
 
-Результат: `packages/MuseDPI-unsigned.ipa`.
-
-Android (JDK 17, Android SDK с `ndk;27.x` и `cmake;3.22.1`):
+**Android** (JDK 17, Android SDK с `ndk;27.x` и `cmake;3.22.1`):
 
 ```bash
 cd android
-./gradlew assembleRelease   # APK: android/app/build/outputs/apk/release/
+./gradlew assembleRelease
+# Результат: android/app/build/outputs/apk/release/
 ```
 
-## Структура
+</details>
+
+<details>
+<summary>Структура репозитория</summary>
 
 ```text
-Example/Sources/ByeByeDPI/       iOS-приложение и SwiftUI
-Example/Sources/ByeByeDPITun/    Packet Tunnel extension
-Example/Sources/PalkaWidget/     WidgetKit extension
+Example/Sources/ByeByeDPI/            iOS-приложение и SwiftUI
+Example/Sources/ByeByeDPITun/         Packet Tunnel extension
+Example/Sources/PalkaWidget/          WidgetKit extension
 android/app/src/main/java/.../palka/  Android: модель, пробы, автоподбор, каталог
-android/app/src/main/java/.../palka/ui/  Android: Compose-интерфейс (порт SwiftUI 1:1)
-Sources/ByeDPIC/                 встроенное C-ядро byedpi
-Sources/ByeDPIKit/               Swift-обёртка над ядром
-Sources/SwByeDPI/                модели, списки и диагностика
-android/                         Android-приложение (Kotlin/Compose, byedpi + hev-socks5-tunnel)
-strategy-catalog.json            обновляемый онлайн-каталог
-strategy-catalog.json.sig        подпись каталога Ed25519
-scripts/                         сборка и валидация
+android/app/src/main/java/.../palka/ui/ Android: Compose-интерфейс (порт SwiftUI 1:1)
+Sources/ByeDPIC/                      встроенное C-ядро byedpi + patches/byedpi/
+Sources/ByeDPIKit/                    Swift-обёртка над ядром
+Sources/SwByeDPI/                     модели, списки доменов и диагностика
+strategy-catalog.json                 подписанный онлайн-каталог (поколение 8)
+strategy-catalog.json.sig             отделённая подпись Ed25519
+scripts/                              сборка IPA, подпись и валидация каталога
+docs/                                 совместимость Flowseal, брендбук, политика данных
 ```
 
-## Происхождение проекта
+</details>
 
-MuseDPI — производная работа от [mIwr/SwByeDPI](https://github.com/mIwr/SwByeDPI)
-с ядром [hufrea/byedpi](https://github.com/hufrea/byedpi). iOS-профили основаны
-на адаптациях приёмов [Flowseal/zapret-discord-youtube](https://github.com/Flowseal/zapret-discord-youtube)
-и документации [bol-van/zapret](https://github.com/bol-van/zapret): доступные на
-Apple TCP-приёмы переведены в split/TLS-record/OOB, а две UDP-приманки включены
-с исходной MIT-лицензией. Windows-компоненты `winws`, zapret и WinDivert в
-приложение не входят.
-Проверка Flowseal 2.0.0 и границы переноса описаны в [таблице совместимости](./docs/FLOWSEAL-COMPATIBILITY.md).
+---
 
-Полный перечень встроенного кода, зависимостей, источников доменных списков,
-транзитивных проектов и лицензий находится в
-[ACKNOWLEDGEMENTS.md](./ACKNOWLEDGEMENTS.md).
+## Безопасность и лицензии
 
-Политика обработки данных: [docs/PRIVACY.md](./docs/PRIVACY.md).
+### Ограничения
+- Эффективность каждой стратегии зависит от провайдера, мобильного оператора и текущей конфигурации ТСПУ.
+- iOS не предоставляет `WinDivert`/`NFQUEUE` и произвольную raw TCP-инъекцию (`winws2`, Lua-скрипты, `hostfakesplit`, `seqovl` в мобильном ядре ByeDPI не эмулируются).
+- Тестировать туннель необходимо на физическом устройстве.
+- Используйте приложение только в соответствии с применимым законодательством.
 
-## Ограничения
-
-- эффективность стратегии зависит от сети, оператора и текущего способа фильтрации;
-- iOS не предоставляет WinDivert/NFQUEUE и произвольную raw TCP-инъекцию;
-- QUIC/UDP 443 нельзя фильтровать по SNI тем же способом, что TCP/TLS, поэтому по умолчанию
-  QUIC сбрасывается внутри туннеля (переключатель «Блокировать QUIC») и клиенты сразу
-  уходят на TCP;
-- тестировать туннель нужно на физическом устройстве;
-- используйте приложение только в соответствии с применимым законодательством.
-
-## Лицензия
-
-Проект распространяется по [AGPL-3.0](./LICENSE). Встроенное ядро byedpi сохраняет
-свою MIT-лицензию в [Sources/ByeDPIC/byedpi/LICENSE](./Sources/ByeDPIC/byedpi/LICENSE).
-
-Android-приложение в [`android/`](./android/) — форк [romanvht/ByeDPIAndroid](https://github.com/romanvht/ByeDPIAndroid)
-и распространяется по [GPL-3.0](./android/LICENSE).
+### Происхождение и лицензии
+- **MuseDPI** основан на [mIwr/SwByeDPI](https://github.com/mIwr/SwByeDPI) и ядре [hufrea/byedpi](https://github.com/hufrea/byedpi) ([MIT](./Sources/ByeDPIC/byedpi/LICENSE)); распространяется под лицензией **[AGPL-3.0](./LICENSE)**.
+- **Android-клиент** в [`android/`](./android/) — форк [romanvht/ByeDPIAndroid](https://github.com/romanvht/ByeDPIAndroid) под лицензией **[GPL-3.0](./android/LICENSE)**.
+- **UDP-приманки каталога** адаптированы из [Flowseal/zapret-discord-youtube](https://github.com/Flowseal/zapret-discord-youtube) (проверено на релизе **2.0.0**, [MIT](./THIRD_PARTY_LICENSES/Flowseal-zapret.txt)) и документации [bol-van/zapret](https://github.com/bol-van/zapret).
+- Полный список зависимостей и атрибуций: [ACKNOWLEDGEMENTS.md](./ACKNOWLEDGEMENTS.md) · Политика обработки данных: [docs/PRIVACY.md](./docs/PRIVACY.md).
