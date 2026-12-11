@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 380" width="1280" height="380" fill="none">
+  <defs>
+    <!-- Deep Marine Background -->
+    <linearGradient id="bg-ocean" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#040e16" />
+      <stop offset="48%" stop-color="#081b28" />
+      <stop offset="78%" stop-color="#0c2433" />
+      <stop offset="100%" stop-color="#06131c" />
+    </linearGradient>
+
+    <!-- Ambient Bioluminescent Glows -->
+    <radialGradient id="glow-seaglass" cx="78%" cy="38%" r="46%">
+      <stop offset="0%" stop-color="#4dc4c2" stop-opacity="0.26" />
+      <stop offset="52%" stop-color="#1e8fa3" stop-opacity="0.09" />
+      <stop offset="100%" stop-color="#06131c" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="glow-deep" cx="16%" cy="88%" r="44%">
+      <stop offset="0%" stop-color="#2b9eb3" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#06131c" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="medallion-aura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#6be0dc" stop-opacity="0.28" />
+      <stop offset="55%" stop-color="#4dc4c2" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#4dc4c2" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Wave & Accent Gradients -->
+    <linearGradient id="dpi-accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#aef7f3" />
+      <stop offset="50%" stop-color="#5cd3d1" />
+      <stop offset="100%" stop-color="#2b9eb3" />
+    </linearGradient>
+
+    <linearGradient id="wave-back" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#122d3e" stop-opacity="0.2" />
+      <stop offset="55%" stop-color="#1f6378" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#4dc4c2" stop-opacity="0.24" />
+    </linearGradient>
+
+    <linearGradient id="wave-mid" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0b1f2d" stop-opacity="0.35" />
+      <stop offset="55%" stop-color="#2b9eb3" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#4dc4c2" stop-opacity="0.36" />
+    </linearGradient>
+
+    <linearGradient id="wave-front" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#091a26" stop-opacity="0.5" />
+      <stop offset="60%" stop-color="#154759" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#4dc4c2" stop-opacity="0.22" />
+    </linearGradient>
+
+    <linearGradient id="wave-crest" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4dc4c2" stop-opacity="0" />
+      <stop offset="45%" stop-color="#8cf0ec" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#dff5f1" stop-opacity="0.48" />
+    </linearGradient>
+
+    <linearGradient id="packet-stream" gradientUnits="userSpaceOnUse" x1="768" y1="0" x2="892" y2="0">
+      <stop offset="0%" stop-color="#4dc4c2" stop-opacity="0" />
+      <stop offset="55%" stop-color="#6be0dc" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="#dff5f1" stop-opacity="0.92" />
+    </linearGradient>
+
+    <linearGradient id="medallion-glass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#133142" stop-opacity="0.92" />
+      <stop offset="100%" stop-color="#071622" stop-opacity="0.96" />
+    </linearGradient>
+
+    <!-- Seigaiha Marine Wave Pattern -->
+    <pattern id="seigaiha" width="60" height="30" patternUnits="userSpaceOnUse">
+      <circle cx="30" cy="30" r="28" fill="none" stroke="#8de4e1" stroke-opacity="0.042" stroke-width="1" />
+      <circle cx="30" cy="30" r="20" fill="none" stroke="#8de4e1" stroke-opacity="0.042" stroke-width="1" />
+      <circle cx="30" cy="30" r="12" fill="none" stroke="#8de4e1" stroke-opacity="0.042" stroke-width="1" />
+      <circle cx="0" cy="15" r="28" fill="none" stroke="#8de4e1" stroke-opacity="0.042" stroke-width="1" />
+      <circle cx="60" cy="15" r="28" fill="none" stroke="#8de4e1" stroke-opacity="0.042" stroke-width="1" />
+      <circle cx="0" cy="15" r="20" fill="none" stroke="#8de4e1" stroke-opacity="0.042" stroke-width="1" />
+      <circle cx="60" cy="15" r="20" fill="none" stroke="#8de4e1" stroke-opacity="0.042" stroke-width="1" />
+    </pattern>
+
+    <clipPath id="banner-clip">
+      <rect width="1280" height="380" rx="24" />
+    </clipPath>
+
+    <!-- Official MuseDPI Wave-M Mark in 1024x1024 coords -->
+    <g id="muse-mark">
+      <path d="M236 614 C236 274 512 274 512 614 C512 274 788 274 788 614" fill="none" stroke="#eefaf8" stroke-width="74" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M236 737 C420 687 604 787 788 737" fill="none" stroke="#4dc4c2" stroke-width="24" stroke-linecap="round" />
+    </g>
+  </defs>
+
+  <g clip-path="url(#banner-clip)">
+    <!-- Background Layers -->
+    <rect width="1280" height="380" fill="url(#bg-ocean)" />
+    <rect width="1280" height="380" fill="url(#seigaiha)" />
+    <rect width="1280" height="380" fill="url(#glow-seaglass)" />
+    <rect width="1280" height="380" fill="url(#glow-deep)" />
+
+    <!-- Calm Ocean Swell Layers -->
+    <path d="M-20 320 C 180 284, 340 338, 560 300 C 760 266, 940 212, 1300 248 L 1300 400 L -20 400 Z" fill="url(#wave-back)" />
+    <path d="M360 390 C 560 318, 720 342, 910 278 C 1060 228, 1170 232, 1300 262 L 1300 400 Z" fill="url(#wave-mid)" />
+    <path d="M540 400 C 720 356, 870 302, 1040 314 C 1150 322, 1225 292, 1300 296 L 1300 400 Z" fill="url(#wave-front)" />
+
+    <!-- Specular Foam Crest Lines -->
+    <path d="M-20 320 C 180 284, 340 338, 560 300 C 760 266, 940 212, 1300 248" stroke="url(#wave-crest)" stroke-width="1.5" />
+    <path d="M460 358 C 640 322, 760 328, 910 278 C 1060 228, 1170 232, 1300 262" stroke="url(#wave-crest)" stroke-width="1.6" opacity="0.85" />
+    <path d="M680 374 C 820 334, 920 306, 1040 314 C 1150 322, 1225 292, 1300 296" stroke="url(#wave-crest)" stroke-width="1.2" opacity="0.7" />
+
+    <!-- Right-Side Marine Showcase -->
+    <circle cx="1010" cy="172" r="158" fill="url(#medallion-aura)" />
+    <circle cx="1010" cy="172" r="144" stroke="#7be0dd" stroke-opacity="0.16" stroke-width="1.25" stroke-dasharray="6 9" />
+    <circle cx="1010" cy="172" r="112" stroke="#4dc4c2" stroke-opacity="0.24" stroke-width="1.25" />
+
+    <!-- DPI Packet-Split Signal Pulses (Left -> Medallion -> Clean Segmented Packets Right) -->
+    <g opacity="0.92">
+      <!-- Incoming encrypted stream -->
+      <line x1="768" y1="158" x2="896" y2="158" stroke="url(#packet-stream)" stroke-width="2.2" stroke-linecap="round" />
+      <line x1="802" y1="186" x2="896" y2="186" stroke="url(#packet-stream)" stroke-width="1.6" stroke-linecap="round" opacity="0.78" />
+      <circle cx="854" cy="158" r="2.6" fill="#dff5f1" />
+      <circle cx="878" cy="186" r="2.1" fill="#4dc4c2" />
+
+      <!-- Split ClientHello / TLS fragments exiting right -->
+      <line x1="1128" y1="146" x2="1166" y2="146" stroke="#aef7f3" stroke-width="2.5" stroke-linecap="round" />
+      <line x1="1178" y1="146" x2="1204" y2="146" stroke="#4dc4c2" stroke-width="2.5" stroke-linecap="round" />
+      <line x1="1214" y1="146" x2="1242" y2="146" stroke="#dff5f1" stroke-width="2.5" stroke-linecap="round" opacity="0.65" />
+
+      <line x1="1128" y1="172" x2="1150" y2="172" stroke="#4dc4c2" stroke-width="2" stroke-linecap="round" />
+      <line x1="1160" y1="172" x2="1192" y2="172" stroke="#dff5f1" stroke-width="2" stroke-linecap="round" />
+      <line x1="1202" y1="172" x2="1224" y2="172" stroke="#4dc4c2" stroke-width="2" stroke-linecap="round" opacity="0.7" />
+
+      <line x1="1128" y1="198" x2="1158" y2="198" stroke="#6be0dc" stroke-width="1.8" stroke-linecap="round" opacity="0.8" />
+      <line x1="1170" y1="198" x2="1210" y2="198" stroke="#4dc4c2" stroke-width="1.8" stroke-linecap="round" opacity="0.55" />
+    </g>
+
+    <!-- Sea-Glass Medallion -->
+    <g transform="translate(928 90)">
+      <rect x="0" y="0" width="164" height="164" rx="40" fill="url(#medallion-glass)" stroke="#6be0dc" stroke-opacity="0.46" stroke-width="1.5" />
+      <rect x="6" y="6" width="152" height="152" rx="34" stroke="#dff5f1" stroke-opacity="0.1" stroke-width="1" />
+      <use href="#muse-mark" transform="translate(10 10) scale(0.140625)" />
+    </g>
+
+    <!-- Bioluminescent Motes -->
+    <circle cx="842" cy="88" r="2.2" fill="#aef7f3" fill-opacity="0.65" />
+    <circle cx="888" cy="292" r="1.8" fill="#4dc4c2" fill-opacity="0.55" />
+    <circle cx="1168" cy="84" r="2.5" fill="#dff5f1" fill-opacity="0.5" />
+    <circle cx="1202" cy="264" r="2" fill="#6be0dc" fill-opacity="0.6" />
+    <circle cx="776" cy="252" r="1.6" fill="#4dc4c2" fill-opacity="0.45" />
+    <circle cx="1102" cy="316" r="2.2" fill="#aef7f3" fill-opacity="0.5" />
+
+    <!-- Left Content Block -->
+    <!-- Official MuseDPI Icon Stamp -->
+    <g transform="translate(64 66)">
+      <rect width="54" height="54" rx="14" fill="#0d2433" fill-opacity="0.92" stroke="#4dc4c2" stroke-opacity="0.62" stroke-width="1.5" />
+      <use href="#muse-mark" transform="translate(4 4) scale(0.044921875)" />
+    </g>
+
+    <text x="134" y="90" fill="#6be0dc" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif" font-size="13" font-weight="600" letter-spacing="3.2">LOCAL BYEDPI · MARINE EDITION</text>
+    <text x="134" y="112" fill="#8fb2be" font-family="ui-monospace, 'SF Mono', 'JetBrains Mono', monospace" font-size="12.5">iOS 0.4.9 + Android 0.5.2 · Ed25519 Catalog</text>
+
+    <text x="64" y="192" fill="#eefaf8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif" font-size="68" font-weight="700" letter-spacing="-0.5">Muse<tspan fill="url(#dpi-accent)">DPI</tspan></text>
+    <text x="64" y="232" fill="#c7dfe3" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif" font-size="19.5" font-weight="400">Локальный обход DPI для iPhone и Android без удалённого VPN</text>
+
+    <!-- Feature Pills -->
+    <g transform="translate(64 268)" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif" font-size="13" font-weight="600">
+      <rect x="0" y="0" width="156" height="34" rx="17" fill="#4dc4c2" fill-opacity="0.18" stroke="#4dc4c2" stroke-opacity="0.55" />
+      <text x="78" y="21.5" text-anchor="middle" fill="#dff5f1">Catalog Gen 8 · 24</text>
+
+      <rect x="168" y="0" width="172" height="34" rx="17" fill="#dff5f1" fill-opacity="0.06" stroke="#dff5f1" stroke-opacity="0.18" />
+      <text x="254" y="21.5" text-anchor="middle" fill="#d9eef0">Flowseal 2.0.0 QUIC</text>
+
+      <rect x="352" y="0" width="164" height="34" rx="17" fill="#dff5f1" fill-opacity="0.06" stroke="#dff5f1" stroke-opacity="0.18" />
+      <text x="434" y="21.5" text-anchor="middle" fill="#d9eef0">256 KB Diagnostics</text>
+
+      <rect x="528" y="0" width="142" height="34" rx="17" fill="#dff5f1" fill-opacity="0.06" stroke="#dff5f1" stroke-opacity="0.18" />
+      <text x="599" y="21.5" text-anchor="middle" fill="#d9eef0">On-Device Only</text>
+    </g>
+  </g>
+
+  <!-- Crisp Specular Outer Border -->
+  <rect x="0.75" y="0.75" width="1278.5" height="378.5" rx="23.25" stroke="#7be0dd" stroke-opacity="0.22" stroke-width="1.5" />
+</svg>

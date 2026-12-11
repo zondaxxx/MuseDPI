@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./RepoAssets/muse-banner.png" alt="MuseDPI — локальный обход DPI для iPhone и Android" width="100%" />
+<img src="./RepoAssets/muse-banner.svg" alt="MuseDPI — локальный обход DPI для iPhone и Android" width="100%" />
 
 <br /><br />
 
